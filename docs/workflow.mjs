@@ -46,8 +46,8 @@ const scenarios = {
   radar: [
     entry("receipt", "载入七维基线", "基线", "先保存已有评分和量表。新维度要等它自己的证据够了再加入。", { event: "snapshot", stage: "demo-base" }, { axes: 7 }),
     entry("radar", "桥接证据达到条件", "已激活", "看样本数量，也要看回执是否覆盖需要的动作。首次通过的时刻会留在快照里。", { axis: "local_bridge", event: "activation" }, { from: "receipt", axes: 8 }),
-    entry("radar", "工作流证据达到条件", "已激活", "这次补齐了工作流的终态和恢复证据，维度独立入图。", { axis: "workflow_loop", event: "activation" }, { from: "receipt", axes: 9 }),
-    entry("radar", "计量证据达到条件", "已激活", "最后一维用有效用量回执做判断。这里演示的是全部达标后的一期快照。", { axis: "channel_metering", event: "activation" }, { from: "receipt", axes: 10 }),
+    entry("radar", "工作流证据达到条件", "已激活", "这次补齐了工作流的终态和恢复证据，维度独立入图。", { axis: "workflow_loop", event: "activation" }, { axes: 9 }),
+    entry("radar", "计量证据达到条件", "已激活", "最后一维用有效用量回执做判断。这里演示的是全部达标后的一期快照。", { axis: "channel_metering", event: "activation" }, { axes: 10 }),
   ],
 };
 
@@ -209,6 +209,14 @@ function refresh(animate = false) {
   stepRange.value = String(position);
   stepRange.setAttribute("aria-valuetext", "第 " + (position + 1) + " 步，共 " + steps.length + " 步");
   stepLabel.textContent = (position + 1) + " / " + steps.length;
+  const { slot, attempt, http_status, axis } = event.fields;
+  const channel = slot && (slot === "channel-a" ? "通道 A" : "通道 B");
+  const routeLabel = channel && [channel, attempt && ("第 " + attempt + " 次尝试"), http_status].filter(Boolean).join(" · ");
+  const axisName = { local_bridge: "桥接可靠性", workflow_loop: "工作流闭环", channel_metering: "跨渠道计量质量" }[axis];
+  nodes.get("route").querySelector("small").textContent = event.node === "route" ? routeLabel : "选通道";
+  nodes.get("radar").querySelector("small").textContent = axisName || "按证据评估";
+  const field = routeLabel || axisName || Object.entries(event.fields).at(-1).join(" = ");
+  get("step-summary").textContent = "第 " + (position + 1) + " 步 · " + event.status + "｜" + event.title + " · " + field;
   updateInspector();
   updateControls();
   if (animate) animateEdge();
@@ -225,9 +233,10 @@ function stop() {
 }
 
 function seek(index) {
+  const adjacent = index === position + 1;
   position = Math.max(0, Math.min(index, currentSteps().length - 1));
   inspected = null;
-  refresh(true);
+  refresh(adjacent);
 }
 
 function loadScenario(key) {
@@ -286,4 +295,10 @@ reduceMotion.addEventListener("change", () => {
   cancelAnimationFrame(frame);
   paint(1);
 });
+const desktopLayout = matchMedia("(min-width: 781px)");
+function setReceiptLayout() {
+  get("full-receipt").open = desktopLayout.matches;
+}
+desktopLayout.addEventListener("change", setReceiptLayout);
+setReceiptLayout();
 loadScenario("normal");

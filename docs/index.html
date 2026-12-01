@@ -73,6 +73,7 @@
             <div class="map-foot"><span class="path-sample" aria-hidden="true"></span><span>本次经过</span><span class="path-sample faint" aria-hidden="true"></span><span>可用路径</span></div>
           </section>
           <section class="transport" aria-label="回放控制">
+            <p id="step-summary" aria-live="polite"></p>
             <div class="transport-buttons">
               <button id="play" class="primary" type="button">▶ 播放</button>
               <button id="previous" type="button">上一步</button>
@@ -91,7 +92,7 @@
             <div class="detail-top"><span id="detail-label">当前步骤</span><span class="event-status" id="event-status">已登记</span></div>
             <h2 id="event-title" aria-live="polite">登记了一条请求</h2>
             <p id="event-description">入口生成追踪号 <code>trace_id</code>。排障时用它串起请求、模型调用和回执。</p>
-            <pre id="receipt" aria-label="本步合成记录"></pre>
+            <details id="full-receipt"><summary>查看完整合成回执</summary><pre id="receipt" aria-label="本步合成记录"></pre></details>
             <div id="axis-progress" class="axis-progress" hidden>
               <div class="axis-label"><strong>已启用维度</strong><output id="axis-count"></output></div>
               <div class="axis-meter" id="axis-meter" aria-hidden="true"></div>
