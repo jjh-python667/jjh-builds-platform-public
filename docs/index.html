@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="用合成事件回放 AI 请求的审批、路由、执行、回执和证据升维。">
+  <meta name="color-scheme" content="light">
+  <title>AI 工作可视网 · JJH Builds</title>
+  <link rel="stylesheet" href="./workflow.css">
+  <script type="module" src="./workflow.mjs"></script>
+</head>
+<body>
+  <a class="skip" href="#workspace">跳到回放</a>
+  <header class="topbar">
+    <div class="shell topbar-inner">
+      <a class="brand" href="./" aria-label="JJH Builds 工作可视网">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span>JJH Builds</span>
+      </a>
+      <nav aria-label="项目链接">
+        <a href="https://github.com/jjh-python667/jjh-builds-platform-public/blob/main/docs/platform-principles.md">工作原理</a>
+        <a href="https://github.com/jjh-python667/jjh-builds-platform-public">源码 ↗</a>
+      </nav>
+    </div>
+  </header>
+  <main class="shell">
+    <section class="intro" aria-labelledby="title">
+      <div>
+        <h1 id="title">AI 工作可视网</h1>
+        <p>沿着一次请求走一遍，看看它在哪儿排队、为什么换路、结果有哪张回执。</p>
+      </div>
+      <span class="demo-tag"><i aria-hidden="true"></i> 合成事件回放</span>
+    </section>
+
+    <section id="workspace" aria-label="AI 工作回放">
+      <div class="scenario-bar" role="group" aria-label="回放场景">
+        <button type="button" data-scenario="normal" aria-pressed="true">正常交付</button>
+        <button type="button" data-scenario="approval" aria-pressed="false">等待复核</button>
+        <button type="button" data-scenario="fallback" aria-pressed="false">限流换路</button>
+        <button type="button" data-scenario="radar" aria-pressed="false">雷达升维</button>
+      </div>
+      <div class="workspace-grid">
+        <div class="main-panel">
+          <section class="map" aria-labelledby="map-title">
+            <div class="map-head">
+              <div><h2 id="map-title">请求路径</h2><p>点一个节点，看它接手时依赖什么。</p></div>
+              <div id="play-state" class="play-state"><span aria-hidden="true"></span><b>已暂停</b></div>
+            </div>
+            <div class="graph" id="graph" role="group" aria-label="工作节点">
+              <canvas id="edges" aria-hidden="true"></canvas>
+              <button class="node node-input" type="button" data-node="input">
+                <span class="node-icon" aria-hidden="true">↳</span><strong>请求入口</strong><small>登记请求</small>
+              </button>
+              <button class="node node-control" type="button" data-node="control">
+                <span class="node-icon" aria-hidden="true">⊞</span><strong>控制面</strong><small>状态与权限</small>
+              </button>
+              <button class="node node-route" type="button" data-node="route">
+                <span class="node-icon" aria-hidden="true">↔</span><strong>模型路由</strong><small>选通道</small>
+              </button>
+              <button class="node node-worker" type="button" data-node="worker">
+                <span class="node-icon" aria-hidden="true">▷</span><strong>执行节点</strong><small>领任务</small>
+              </button>
+              <button class="node node-approval" type="button" data-node="approval">
+                <span class="node-icon" aria-hidden="true">◇</span><strong>独立复核</strong><small>待审批动作</small>
+              </button>
+              <button class="node node-radar" type="button" data-node="radar">
+                <span class="node-icon" aria-hidden="true">◎</span><strong>雷达与编年</strong><small>按证据评估</small>
+              </button>
+              <button class="node node-receipt" type="button" data-node="receipt">
+                <span class="node-icon" aria-hidden="true">▤</span><strong>回执账本</strong><small>结果与用量</small>
+              </button>
+            </div>
+            <div class="map-foot"><span class="path-sample" aria-hidden="true"></span><span>本次经过</span><span class="path-sample faint" aria-hidden="true"></span><span>可用路径</span></div>
+          </section>
+          <section class="transport" aria-label="回放控制">
+            <div class="transport-buttons">
+              <button id="play" class="primary" type="button">▶ 播放</button>
+              <button id="previous" type="button">上一步</button>
+              <button id="next" type="button">下一步</button>
+              <button id="reset" type="button">重置</button>
+            </div>
+            <div class="seek">
+              <label class="sr-only" for="step-range">回放进度</label>
+              <input id="step-range" type="range" min="0" max="5" value="0">
+              <output id="step-label" for="step-range">1 / 6</output>
+            </div>
+          </section>
+        </div>
+        <aside class="inspector" aria-label="步骤与回执">
+          <div class="event-detail" id="event-detail">
+            <div class="detail-top"><span id="detail-label">当前步骤</span><span class="event-status" id="event-status">已登记</span></div>
+            <h2 id="event-title" aria-live="polite">登记了一条请求</h2>
+            <p id="event-description">先给它一个追踪号。后面出了问题，就沿这条线去找。</p>
+            <pre id="receipt" aria-label="本步合成记录"></pre>
+            <div id="axis-progress" class="axis-progress" hidden>
+              <div class="axis-label"><strong>已启用维度</strong><output id="axis-count"></output></div>
+              <div class="axis-meter" id="axis-meter" aria-hidden="true"></div>
+            </div>
+          </div>
+          <div class="event-history">
+            <h3>事件日志</h3>
+            <ol id="event-list" aria-label="点击事件跳转"></ol>
+          </div>
+        </aside>
+      </div>
+      <noscript><p>启用 JavaScript 即可回放流程。也可以阅读<a href="https://github.com/jjh-python667/jjh-builds-platform-public/blob/main/docs/data-architecture.md">数据架构</a>。</p></noscript>
+    </section>
+
+    <section class="notes" aria-labelledby="notes-title">
+      <div class="notes-header"><h2 id="notes-title">老 AI 人的现场笔记</h2><a href="https://github.com/jjh-python667/jjh-builds-platform-public/blob/main/docs/data-architecture.md">数据架构 ↗</a></div>
+      <div class="notes-grid">
+        <article><h3>先拿追踪号</h3><p>任务停住了，先查最后一条落盘事件。排队、待审批、执行中，各有各的查法。</p></article>
+        <article><h3>换路要留账</h3><p>遇到 429，记下原通道和后续尝试。用量按收到的供应商字段记，排查时才能把重试和成本拆开看。</p></article>
+        <article><h3>发布认指纹</h3><p>候选包校验过，接着看新进程的健康和自报指纹。指针切换前再看一眼当前版本。</p></article>
+      </div>
+    </section>
+  </main>
+  <footer><div class="shell">JJH Builds <a href="https://github.com/jjh-python667/jjh-builds-platform-public/blob/main/docs/platform-principles.md">对照平台工作原理 ↗</a></div></footer>
+</body>
+</html>
