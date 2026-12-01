@@ -1,0 +1,30 @@
+devpulse_enabled: true
+devpulse_host: 127.0.0.1
+devpulse_port: 8000
+devpulse_data: services/devpulse/data
+heartbeat_interval_sec: 30
+heartbeat_timeout_sec: 180
+monitor_interval_sec: 300
+memory_warning_mb: 1024
+http_timeout_sec: 5
+upload_timeout_sec: 15
+startup_timeout_sec: 10
+shutdown_timeout_sec: 10
+
+shipgate_enabled: true
+shipgate_isolated: false
+shipgate_config: shipgate.yaml
+shipgate_timeout_sec: 45
+# shipgate_executable: /path/to/shipgate
+# shipgate_deploy:
+#   known_hosts: known_hosts
+#   remote_root: /srv/shipgate
+#   keep_releases: 10
+
+memory_db: state/memory.db
+browser_idle_timeout_sec: 60
+browser_max_contexts: 5
+swarm_concurrency: 5
+keep_runs: 30
+drill_stale_hours: 24
+report_stale_hours: 24

@@ -1,0 +1,118 @@
+
+.apex-workshop {
+  --workshop-accent: #d93829;
+  width: 100%; max-width: 1500px; margin-inline: auto; min-width: 0;
+  padding: 28px clamp(16px, 3vw, 46px) 46px;
+  font-size: 14px; color: var(--text); font-variant-numeric: tabular-nums;
+}
+.apex-workshop *, .apex-workshop *::before, .apex-workshop *::after { box-sizing: border-box; }
+.apex-workshop :is(button, input, textarea, select) { font-size: max(12px, 1em); }
+.apex-workshop :is(h1, h2, h3, p, dl) { margin: 0; }
+.apex-workshop :is(small, .field-hint, .panel-description) { color: var(--secondary); font-size: 12px; }
+.apex-workshop :is(input:not([type=checkbox]), select, textarea, .select-trigger) {
+  min-height: 34px; max-width: 100%; border: 1px solid var(--rule); border-radius: 4px; background: var(--paper);
+  padding: 5px 9px; color: var(--text); font: inherit;
+}
+.apex-workshop input[type=checkbox] { margin: 0 5px 0 0; }
+.apex-workshop :is(.button, .icon-button, .select-trigger) {
+  display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 34px; padding: 5px 10px;
+  border: 1px solid var(--rule); border-radius: 4px; color: var(--text); background: var(--raised); text-decoration: none;
+}
+.apex-workshop .button-primary { color: #fff; background: var(--workshop-accent); border-color: var(--workshop-accent); font-weight: 750; }
+.apex-workshop .button-danger { color: var(--cinnabar); border-color: var(--workshop-accent); }
+.apex-workshop :is(.button:not(.button-primary), .icon-button, .select-trigger):hover { background: var(--focus-fill); }
+.apex-workshop button:disabled { border-style: dashed; }
+.workshop-heading { display: flex; gap: 16px; align-items: flex-start; justify-content: space-between; margin-bottom: 18px; }
+.workshop-heading h1, .apex-workshop .page-heading h1 { font: 740 clamp(24px, 2.55vw, 36px)/1.24 var(--ui); margin: 0; }
+.workshop-heading p, .apex-workshop .page-heading p { color: var(--secondary); margin: 6px 0 0; }
+.workshop-heading .button { flex: none; min-height: 37px; }
+.workshop-kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 16px; }
+.workshop-kpis button { min-width: 0; min-height: 80px; display: grid; align-content: center; gap: 2px; text-align: left; padding: 10px 13px;
+  color: var(--text); border: 1px solid var(--rule); border-radius: 6px; background: var(--raised); }
+.workshop-kpis button:is(:hover,[aria-pressed=true]) { border-color: var(--workshop-accent); background: var(--focus-fill); }
+.workshop-kpis span { font-size: 12px; color: var(--secondary); }
+.workshop-kpis strong { font: 700 22px/1.3 var(--numbers); overflow-wrap: anywhere; }
+.workshop-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+.workshop-tabs button { border: 1px solid var(--rule); background: var(--raised); color: var(--text); border-radius: 4px; padding: 6px 12px; }
+.workshop-tabs [aria-pressed=true] { border-color: var(--workshop-accent); font-weight: 750; }
+.workshop-panel, .apex-workshop .panel {
+  min-width: 0; border: 1px solid var(--rule); border-radius: 6px; background: var(--raised); margin-bottom: 12px;
+}
+.workshop-panel > header, .apex-workshop .section-title {
+  min-height: 48px; padding: 8px 12px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+}
+.workshop-panel h2, .apex-workshop .section-title h2, .apex-workshop .dialog-heading h2 { font-size: 16px; }
+.workshop-tools { min-width: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.workshop-search { display: flex; align-items: center; gap: 5px; }
+.workshop-search input { width: 160px; }
+.workshop-feedback { min-height: 20px; padding: 0 12px; font-size: 12px; color: var(--secondary); }
+.workshop-table-wrap { height: clamp(148px, 19vh, 206px); overflow: auto; scrollbar-gutter: stable; }
+.workshop-table thead { position: sticky; top: 0; z-index: 1; }
+.workshop-table { width: 100%; table-layout: fixed; border-collapse: collapse; text-align: left; }
+.workshop-table :is(th,td) { padding: 9px 12px; min-width: 58px; vertical-align: middle; overflow-wrap: anywhere; }
+.workshop-table th { background: var(--panel); color: var(--secondary); font-size: 12px; font-weight: 750; white-space: nowrap; border-block: 1px solid var(--rule); }
+.workshop-table td { border-bottom: 1px solid var(--rule); }
+.workshop-table tr:last-child td { border-bottom: 0; }
+.workshop-table tr:has(.workshop-row-link):hover { background: var(--focus-fill); cursor: pointer; }
+.workshop-row-link { padding: 0; border: 0; background: transparent; text-align: left; color: var(--text); font-weight: 750; display: inline-flex; gap: 4px; align-items: center; }
+.workshop-row-link svg { flex: none; color: var(--cinnabar); }
+.workshop-empty { height: 70px; color: var(--secondary); text-align: center; }
+.workshop-details { display: grid; grid-template-columns: minmax(0, 1fr); }
+.workshop-details > div { padding: 7px 0; border-bottom: 1px solid var(--rule); display: grid; gap: 2px; }
+.workshop-details dt { color: var(--secondary); font-size: 12px; }
+.workshop-details dd { margin: 0; overflow-wrap: anywhere; }
+.apex-workshop .page-heading { display: flex; justify-content: space-between; gap: 15px; margin-bottom: 12px; }
+.apex-workshop .panel { padding: 10px 12px; }
+.apex-workshop .panel .section-title { padding: 0 0 8px; }
+.apex-workshop :is(.record-row,.snapshot-row,.provider-row,.background-job,.agent-list-row) {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 9px; padding: 8px 4px; border-top: 1px solid var(--rule); min-width: 0;
+}
+.apex-workshop .row-text { flex: 1; min-width: 140px; }
+.apex-workshop .row-text small { display: block; }
+.apex-workshop .overlay { position: fixed; inset: 48px 0 0; background: #0004; z-index: 8; }
+.apex-workshop :is(.drawer, .modal, .select-menu, .menu-content) { color: var(--text); background: var(--raised); border: 1px solid var(--rule); z-index: 10; }
+.apex-workshop .drawer { position: fixed; right: 0; top: 48px; bottom: 0; width: min(360px,100vw); overflow: auto;
+  padding: 15px; background: var(--raised); box-shadow: -10px 0 22px #0002; }
+.apex-workshop .modal { position: fixed; left: 50%; top: 50%; transform: translate(-50%,-50%); width: min(540px, calc(100vw - 24px));
+  max-height: 85dvh; overflow: auto; padding: 18px; border-radius: 6px; }
+.apex-workshop .dialog-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
+.apex-workshop .dialog-heading p { font-size: 12px; color: var(--secondary); }
+.apex-workshop :is(.dialog-form,.field,.workshop-form,.provider-list,.detail-list) { display: grid; gap: 8px; }
+.apex-workshop .workshop-form { margin-top: 12px; }
+.apex-workshop .field-label { font-weight: 650; }
+.apex-workshop .dialog-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin-block: 10px; }
+.apex-workshop :is(.notice,.empty,.loading,.routing-setting) { display: flex; align-items: start; gap: 7px; padding: 9px; color: var(--secondary); }
+.apex-workshop .empty { flex-wrap: wrap; }
+.apex-workshop .notice svg { flex: none; color: var(--cinnabar); }
+.apex-workshop .notice-error { border: 1px solid var(--workshop-accent); }
+.apex-workshop .pill { display: inline-flex; align-items: center; gap: 5px; border: 1px solid var(--rule); border-radius: 4px; padding: 1px 5px; color: var(--secondary); font-size: 12px; }
+.apex-workshop .pill-dot { width: 5px; height: 5px; border-radius: 50%; background: currentColor; }
+.apex-workshop :is(.pill-bad,.pill-warn,.button-danger) { color: var(--secondary); border-color: var(--workshop-accent); }
+.apex-workshop :is(.select-menu,.menu-content) { padding: 4px; border-radius: 4px; }
+.apex-workshop :is(.select-item,.menu-item) { display: flex; gap: 7px; align-items: center; min-height: 30px; padding: 4px 8px; cursor: pointer; }
+.apex-workshop [data-highlighted] { background: var(--focus-fill); outline: 1px solid var(--workshop-accent); }
+.apex-workshop pre { white-space: pre-wrap; overflow-wrap: anywhere; font: 12px/1.6 var(--numbers); }
+.apex-workshop .tile-icon { color: var(--cinnabar); display: inline-flex; flex: none; }
+.apex-workshop .detail-list > div { display: grid; gap: 3px; padding-block: 4px; border-top: 1px solid var(--rule); }
+.apex-workshop .detail-list dd { margin: 0; overflow-wrap: anywhere; }
+.apex-workshop .detail-list dt { color: var(--secondary); font-size: 12px; }
+.apex-workshop .disk-numbers { display: flex; flex-wrap: wrap; gap: 16px; }
+.apex-workshop .disk-numbers div { display: grid; }
+.apex-workshop .disk-path { overflow-wrap: anywhere; display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between; }
+.apex-workshop .meter { height: 5px; background: var(--panel); margin: 8px 0; }
+.apex-workshop .meter > span { display: block; height: 100%; background: var(--workshop-accent); }
+.apex-workshop .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+@media (max-width: 880px) { .workshop-kpis { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+@media (max-width: 510px) { .workshop-heading { flex-direction: column; } }
+
+.workshop-resource { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px; padding: 4px 12px 13px; }
+.workshop-resource strong { margin-inline-end: 12px; font: 700 16px var(--numbers); }
+.apex-workshop :is(.confirm-box,.activity-capsule,.receipt-data,.routing-setting) { border: 1px solid var(--rule); border-radius: 4px; padding: 8px; margin-block: 8px; }
+.apex-workshop .routing-setting { display: grid; }
+.apex-workshop .drawer summary { cursor: pointer; }
+@media (prefers-reduced-motion: no-preference) {
+  .apex-workshop .drawer { animation: workshop-drawer-in 220ms cubic-bezier(.2,0,0,1) both; }
+  @keyframes workshop-drawer-in { from { transform: translateX(100%); } to { transform: translateX(0); } }
+}
+
+.workshop-incident-preview { display: block; max-width: 100%; height: auto; }

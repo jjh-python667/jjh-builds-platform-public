@@ -1,0 +1,19 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "shipgate"
+version = "0.1.0"
+requires-python = ">=3.11"
+dependencies = [
+    "typer>=0.16,<0.22", "click>=8.2,<9", "rich>=13", "pydantic>=2", "PyYAML>=6",
+    "paramiko>=3.5", "playwright>=1.51", "httpx>=0.28",
+    "pathspec>=0.12", "python-dotenv>=1",
+]
+
+[project.scripts]
+shipgate = "shipgate.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["shipgate"]

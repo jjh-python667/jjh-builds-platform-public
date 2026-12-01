@@ -1,0 +1,201 @@
+.apex {
+  --paper: #fcfbf8;
+  --panel: #f2f0eb;
+  --raised: #fff;
+  --text: #151517;
+  --secondary: #39393f;
+  --muted-text: #57575f;
+  --rule: #c1beb8;
+  --cinnabar: #a62d24;
+  --focus-fill: #f2efe9;
+  --halo: #fcfbf8;
+  --ui: "Segoe UI Variable", "Segoe UI", "Microsoft YaHei UI", sans-serif;
+  --numbers: Consolas, "Microsoft YaHei UI", monospace;
+  display: grid;
+  grid-template: 48px minmax(0, 1fr) / 228px minmax(0, 1fr);
+  width: 100%;
+  height: 100dvh;
+  overflow: hidden;
+  color-scheme: light;
+  background: var(--paper);
+  color: var(--text);
+  font: 14px/1.55 var(--ui);
+  font-variant-numeric: tabular-nums;
+}
+.apex[data-theme="obsidian"] {
+  --paper: #141416;
+  --panel: #1b1b1e;
+  --raised: #202024;
+  --text: #f8f7f3;
+  --secondary: #e3e1de;
+  --muted-text: #cac9ce;
+  --rule: #56565e;
+  --cinnabar: #ff8e7d;
+  --focus-fill: #29292e;
+  --halo: #202025;
+  color-scheme: dark;
+}
+.apex[data-collapsed="true"] { grid-template-columns: 56px minmax(0, 1fr); }
+.apex :where(button, input, select, textarea) { color: inherit; font: inherit; }
+.apex :where(button, a, input, select, textarea):focus-visible { outline: 2px solid var(--cinnabar); outline-offset: 2px; }
+.apex :where(button, input, select, textarea) { accent-color: var(--cinnabar); }
+.apex :where(button:not(:disabled), a, select) { cursor: pointer; }
+.apex :where(a) { color: inherit; }
+.apex :where(button:disabled) { cursor: default; }
+.apex-sidebar {
+  display: flex;
+  flex-direction: column;
+  grid-row: 1 / -1;
+  min-height: 0;
+  overflow: auto;
+  padding: 0 10px 12px;
+  background: var(--panel);
+  border-right: var(--apex-hairline, 1px) solid var(--rule);
+}
+.apex-identity { height: 64px; flex: 0 0 64px; display: flex; gap: 10px; align-items: center; padding: 0 7px; }
+.apex-identity svg { flex: none; color: var(--cinnabar); }
+.apex-identity strong, .apex-identity small { display: block; line-height: 1.25; }
+.apex-identity strong { font-size: 14px; letter-spacing: .06em; }
+.apex-identity small { font: 12px/1.5 var(--numbers); color: var(--muted-text); }
+.apex-sidebar nav { display: grid; align-content: start; gap: 3px; padding: 12px 0; }
+.apex-sidebar nav + nav { border-top: var(--apex-hairline, 1px) solid var(--rule); }
+.apex-sidebar nav h2 { margin: 0 8px 5px; font-size: 12px; font-weight: 650; color: var(--muted-text); }
+.apex-sidebar a, .apex-collapse {
+  display: flex; align-items: center; gap: 9px; min-height: 36px; padding: 0 7px; position: relative;
+  border: 0; border-radius: 5px; text-decoration: none; background: transparent; color: var(--secondary);
+  white-space: nowrap; text-align: left;
+}
+.apex-sidebar a:hover, .apex-collapse:hover { background: var(--focus-fill); }
+.apex-sidebar a[aria-current="page"] { background: var(--focus-fill); color: var(--text); font-weight: 700; }
+.apex-sidebar a[aria-current="page"]::before { content: ""; position: absolute; left: 0; width: 2px; height: 18px; background: var(--cinnabar); }
+.apex-sidebar svg { flex: none; }
+.apex-collapse { margin-top: auto; }
+.apex[data-collapsed="true"] .apex-sidebar :is(h2, span, .apex-identity div) { display: none; }
+.apex[data-collapsed="true"] .apex-sidebar :is(a, .apex-collapse, .apex-identity) { justify-content: center; padding-inline: 0; }
+.apex-top {
+  grid-column: 2;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 0 14px;
+  background: var(--raised);
+  border-bottom: var(--apex-hairline, 1px) solid var(--rule);
+  min-width: 0;
+  z-index: 2;
+}
+.apex-crumb { min-width: 0; display: flex; gap: 9px; overflow: hidden; white-space: nowrap; }
+.apex-crumb span { color: var(--muted-text); }
+.apex-crumb span::after { content: "/"; margin-left: 9px; }
+.apex-crumb strong { overflow: hidden; text-overflow: ellipsis; }
+.apex-actions { display: flex; align-items: center; gap: 5px; flex: none; }
+.apex-top button, .apex-top select {
+  display: inline-flex; align-items: center; gap: 6px; min-height: 30px; padding: 0 7px;
+  background: var(--raised); border: var(--apex-hairline, 1px) solid var(--rule); border-radius: 5px;
+  white-space: nowrap; font-size: 12px;
+}
+.apex-top button:hover { background: var(--focus-fill); }
+.apex-top .apex-search { justify-content: space-between; width: 144px; }
+.apex-top .apex-route { justify-content: center; width: 68px; }
+.apex-top .apex-gpu { display: grid; grid-template-columns: 16px minmax(0, 1fr) 3ch; gap: 4px; width: 108px; }
+.apex-gpu span { min-width: 0; overflow: hidden; text-overflow: ellipsis; text-align: left; }
+.apex-top .apex-theme { justify-content: center; width: 78px; }
+.apex-top kbd, .apex code { font: 12px/1.5 var(--numbers); }
+.apex-gpu strong { min-width: 3ch; text-align: right; }
+.apex-model { width: 134px; }
+.apex-view { grid-column: 2; min-height: 0; min-width: 0; overflow: auto; scrollbar-gutter: stable; background: radial-gradient(ellipse at top, var(--halo), var(--paper) 74%); }
+.apex-loading { padding: 28px; }
+.apex-inspector {
+  position: fixed; top: 48px; right: 0; bottom: 0; z-index: 6;
+  width: min(360px, 100vw); overflow: auto; padding: 16px;
+  background: var(--raised); border-left: var(--apex-hairline, 1px) solid var(--rule);
+  box-shadow: -12px 0 26px #0002;
+}
+.apex-inspector header { display: flex; align-items: center; justify-content: space-between; }
+.apex-inspector h2 { margin: 0; font-size: 17px; }
+.apex-inspector button { background: transparent; border: 0; padding: 6px; }
+.apex-inspector dl > div { border-top: var(--apex-hairline, 1px) solid var(--rule); padding: 10px 0; }
+.apex-inspector dt { color: var(--muted-text); font-size: 12px; }
+.apex-inspector dd { margin: 0; overflow-wrap: anywhere; }
+.apex-dialog {
+  color: var(--text); background: var(--raised); border: 1px solid var(--rule);
+  border-radius: 8px; padding: 14px; width: min(480px, calc(100vw - 32px));
+  margin: min(12vh, 112px) auto auto;
+}
+.apex-dialog::backdrop { background: #08080a88; }
+.apex-dialog input { width: 100%; margin-bottom: 10px; padding: 9px; background: var(--paper); border: 1px solid var(--rule); }
+.apex-dialog button { padding: 7px 10px; background: var(--panel); border: 1px solid var(--rule); border-radius: 4px; }
+.apex-dialog:not(.apex-login) button { display: flex; align-items: center; gap: 9px; width: 100%; text-align: left; border-width: 0; }
+.apex-dialog button[data-selected="true"], .apex-dialog button:hover { background: var(--focus-fill); }
+.apex-dialog small { margin-left: auto; font-size: 12px; color: var(--muted-text); }
+.apex-login h2 { font-size: 18px; margin: 0 0 12px; }
+.apex-login button + button { margin-left: 8px; }
+.apex .apex-atelier {
+  --canvas: var(--paper); --surface: var(--panel); --float: var(--raised); --ink: var(--text);
+  --graphite: var(--secondary); --deboss: var(--muted-text); --line: var(--rule); --red: var(--cinnabar);
+  --serif: var(--ui); --mono: var(--numbers); --light: var(--raised);
+  padding: 0; min-height: 100%; font: 14px/1.55 var(--ui); background: transparent;
+  font-variant-numeric: tabular-nums;
+}
+.apex .apex-atelier .frame { display: block; height: auto; min-height: calc(100dvh - 48px); border: 0; box-shadow: none; }
+.apex .apex-atelier .workspace { display: block; overflow: visible; min-width: 0; }
+.apex .apex-atelier .workspace > header { height: 48px; padding: 0 24px; }
+.apex .apex-atelier .workspace > .apex-instrument-tools {
+  display: flex; align-items: center; justify-content: start; gap: 6px;
+  background: transparent; border-bottom: var(--apex-hairline, 1px) solid var(--rule);
+}
+.apex-instrument-tools button { padding: 4px 8px; border-radius: 4px; font-size: 12px; }
+.apex-instrument-tools [aria-pressed="true"] { background: var(--focus-fill); font-weight: 700; }
+.apex .apex-atelier .paper { padding: 22px clamp(14px, 4vw, 64px); min-height: calc(100dvh - 96px); max-width: 1480px; margin-inline: auto; overflow: visible; }
+.apex .apex-atelier .mast { min-height: 118px; }
+.apex .apex-atelier .mast h1 { font-size: clamp(30px, 5vw, 60px); }
+.apex .apex-atelier .reading { min-height: 160px; height: clamp(180px, 42vh, 440px); flex: 1 0 auto; overflow: auto; scrollbar-gutter: stable; }
+.apex .apex-atelier .task-bar { height: 22px; margin-block: 10px; transition: none; background: linear-gradient(var(--rule), var(--rule)) center / 100% var(--apex-hairline, 1px) no-repeat; }
+.apex .apex-atelier .task-bar[data-active="true"] { background: transparent; }
+.apex .apex-atelier .reading p { white-space: pre-wrap; overflow-wrap: anywhere; }
+.apex .apex-atelier .meditation { min-height: 180px; }
+.apex .apex-atelier .engrave { display: none; }
+.apex .apex-atelier :is(small, .seal small, .micro-formula, figcaption, kbd, .subtitle, .diff-line, .file, .trace-metric, .caliper-form output) { font-size: 12px; opacity: 1; }
+.apex .apex-atelier .movement canvas { opacity: 1; }
+.apex .apex-atelier .command-input { border: var(--apex-hairline, 1px) solid var(--rule); background: var(--raised); padding: 10px; border-radius: 6px; }
+.apex .apex-atelier .command-input input::placeholder { color: var(--muted-text); opacity: 1; }
+.apex-slash, .apex-command-status { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; padding: 7px 0; font-size: 12px; }
+.apex-command-footer { position: relative; flex: 0 0 70px; width: min(100%, 760px); margin-inline: auto; }
+.apex-stream-receipt {
+  position: absolute; top: 34px; inset-inline: 0; display: grid; grid-template-columns: 124px 104px minmax(0, 1fr);
+  gap: 6px; font: 12px/1.5 var(--numbers); color: var(--secondary);
+}
+.apex-stream-receipt code { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.apex .apex-atelier .apex-command-status button, .apex .apex-atelier .apex-slash button { border: 1px solid var(--rule); border-radius: 4px; padding: 3px 8px; }
+.apex .apex-atelier .strings { position: relative; min-height: 36px; }
+.apex .diag-embedded {
+  --bg: var(--paper); --ink: var(--text); --line: var(--rule); --bronze: var(--secondary); --water: var(--muted-text); --red: var(--cinnabar);
+  background: transparent; padding: 24px clamp(14px, 3vw, 42px); min-height: 0;
+}
+.apex .diag-embedded :is(button:disabled, .error) { opacity: 1; }
+.apex .diag-embedded .error { color: var(--cinnabar); }
+.apex .diag-embedded .scope { height: 48px; }
+.apex .diag-embedded header { min-height: 60px; border-bottom: var(--apex-hairline, 1px) solid var(--rule); }
+.apex .diag-embedded footer { height: 64px; flex-wrap: nowrap; overflow-x: auto; white-space: nowrap; }
+.apex .diag-embedded > output { height: 28px; overflow: auto; }
+.apex .diag-embedded h1 { font: 650 28px/1.2 var(--ui); }
+.apex .diag-embedded dialog { position: fixed; inset: 48px 0 0 auto; margin: 0; width: min(360px, 100vw); max-height: none; padding: 14px; }
+.apex .diag-embedded dialog header { flex-wrap: nowrap; }
+.apex .diag-embedded dialog .logrow { grid-template-columns: 68px 41px minmax(50px, 1fr) minmax(60px, 2fr); font-size: 12px; }
+.apex .diag-embedded dialog .logrow > * { padding-inline: 2px; }
+@media (max-width: 1220px) {
+  .apex-search span, .apex-crumb span { display: none; }
+  .apex-top .apex-search { width: 82px; }
+}
+@media (max-width: 980px) {
+  .apex-top { padding-inline: 8px; gap: 5px; } .apex-actions { gap: 3px; }
+  .apex-gpu span { display: none; } .apex-top .apex-gpu { width: 62px; grid-template-columns: 16px 3ch; justify-content: space-between; }
+}
+@media (max-width: 730px) {
+  .apex { grid-template-columns: 56px minmax(0, 1fr); }
+  .apex-sidebar :is(h2, span, .apex-identity div), .apex-search kbd, .apex-actions .apex-model { display: none; }
+  .apex-top .apex-search { width: 32px; }
+  .apex-sidebar :is(a, .apex-collapse, .apex-identity) { justify-content: center; padding-inline: 0; }
+}
+@media (max-width: 510px) { .apex-actions .apex-route, .apex-actions .apex-gpu { display: none; } }

@@ -1,0 +1,47 @@
+﻿{
+  "version": 1,
+  "entries": [
+    {
+      "event_id": "seed:v24-unified-platform",
+      "kind": "architecture",
+      "occurred_at": "2026-11-17T18:40:04+08:00",
+      "phase": "V2.4 统一平台候选",
+      "summary": "统一网关、执行协议与本机控制中心接入 SQLite 编排",
+      "decision": "复用 V2.3.1 持久化与租约能力，把网关、运维和模型管理接在同一条审计链路上。",
+      "scope": ["统一任务网关", "控制中心", "执行租约"],
+      "evidence": [{"label": "V2.4 阶段验收候选报告", "href": "/v2/admin/evolution/evidence/v24-acceptance"}]
+    },
+    {
+      "event_id": "seed:v261-regression",
+      "kind": "batch_acceptance",
+      "occurred_at": "2026-11-17T23:17:29+08:00",
+      "phase": "V2.6.1 P1 回归",
+      "summary": "V2.6.1 合成环境全量回归通过 426 项",
+      "decision": "将全量平台回归作为唯一计数，浏览器及 Worker 子集不重复累加。",
+      "scope": ["备份与恢复", "租约", "浏览器回归"],
+      "evidence": [{"label": "V2.6.1 回归报告", "href": "/v2/admin/evolution/evidence/v261-regression"}],
+      "outcome": "passed",
+      "tests": {"passed": 426, "failed": 0}
+    },
+    {
+      "event_id": "seed:18765-fleet-convergence",
+      "kind": "fleet_baseline",
+      "occurred_at": "2026-11-29T18:11:56+08:00",
+      "phase": "18765 三机底座收敛",
+      "summary": "三机统一为关机且当前快照为 Role-Agent 的基线",
+      "decision": "修复 VM-vm-gamma 持久共享映射后软关机封存，保留既有快照链与 Guest 登录数据。",
+      "scope": ["VM-vm-alpha", "VM-vm-beta", "VM-vm-gamma"],
+      "evidence": [{"label": "三机 VMware 与 Guest 验收记录", "href": "/v2/admin/evolution/evidence/18765-release"}]
+    },
+    {
+      "event_id": "seed:18765-snapshot-and-provider",
+      "kind": "critical_fix",
+      "occurred_at": "2026-11-29T18:11:56+08:00",
+      "phase": "18765 控制中心升级",
+      "summary": "实时快照树、独立恢复审批与 Provider Registry 上线",
+      "decision": "由 VMware 现场读取快照，恢复前保留检查点，模型与引擎统一注册并预留 Grok。",
+      "scope": ["18765", "/v24/", "VMware", "Provider Registry"],
+      "evidence": [{"label": "本机升级与实测记录", "href": "/v2/admin/evolution/evidence/18765-release"}]
+    }
+  ]
+}

@@ -1,0 +1,635 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DevPulse</title>
+<style>
+:root{color-scheme:dark;font:15px system-ui,sans-serif;background:#101419;color:#e4ecf3}
+body{max-width:1100px;margin:0 auto;padding:24px} h1,h2{margin:0 0 12px}
+h2{font-size:16px} header{display:flex;justify-content:space-between;align-items:baseline}
+p{color:#a8bacd} .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px;margin:16px 0}
+section{padding:16px;background:#191f27;border:1px solid #364252;border-radius:6px}
+strong{display:block;font-size:25px;color:#76dbc7} canvas{width:100%;height:165px}
+.scroll{overflow:auto} table{width:100%;border-collapse:collapse;text-align:left}
+td,th{padding:8px;border-bottom:1px solid #364252;white-space:nowrap}
+:root{--base:#07090D;--panel:#0D1117;--raised:#131A24;--line:#263340;--cyan:#22D3EE;
+  --green:#10B981;--amber:#F59E0B;--red:#EF4444;--muted:#9aacbd;
+  --mono:'JetBrains Mono','Fira Code','Cascadia Mono',monospace;
+  background:var(--base);font:14px system-ui,sans-serif;font-variant-numeric:tabular-nums}
+body{max-width:1440px;padding:48px clamp(12px,3vw,48px) 75px;margin:auto;
+  background-image:radial-gradient(rgba(200,225,250,.05) 1px,transparent 1px);background-size:24px 24px}
+.mono,strong,td,code,pre,output,textarea,.svg-data{font-family:var(--mono)}
+[hidden]{display:none!important} button,input,select,textarea{font:inherit;color:inherit;background:var(--raised);
+  border:1px solid var(--line);border-radius:2px;padding:7px 9px}
+button,select{cursor:pointer}button:hover,[aria-selected=true]{border-color:var(--cyan);color:var(--cyan)}
+button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {outline:2px solid var(--cyan)}
+h1{font-size:27px}h2{color:#edf5fc} small,.muted{color:var(--muted)}
+section,article,dialog{border:1px solid var(--line);border-radius:2px;background:var(--panel)}
+article{padding:12px;margin:8px 0;overflow-wrap:anywhere}
+.grid[aria-label="Key metrics"] section,.active-node{position:relative}
+.grid[aria-label="Key metrics"] section::before,.grid[aria-label="Key metrics"] section::after,
+.active-node::before,.active-node::after{content:"";pointer-events:none;position:absolute;inset:-1px;
+  background:linear-gradient(var(--cyan),var(--cyan)) top left,linear-gradient(var(--cyan),var(--cyan)) bottom right;
+  background-size:6px 1px;background-repeat:no-repeat}
+.grid[aria-label="Key metrics"] section::after,.active-node::after{background-size:1px 6px}
+.tmux{height:28px;position:fixed;inset:0 0 auto;z-index:5;display:flex;align-items:center;gap:17px;
+  white-space:nowrap;overflow:auto;padding:0 12px;background:var(--raised);border-bottom:1px solid var(--line);font:12px var(--mono)}
+.tmux button{padding:1px 5px;white-space:nowrap;background:none}
+#transport{color:var(--amber)} #transport.live{color:var(--green)} .badge{color:var(--red);white-space:nowrap}
+.tabs,.controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+.tabs{padding-bottom:12px;border-bottom:1px solid var(--line)}
+textarea{width:100%;min-height:8rem;box-sizing:border-box}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;color:var(--muted)}
+#quick-entry{position:sticky;bottom:34px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:var(--raised);
+  padding:10px;border:1px solid var(--line)}#quick-entry textarea{width:auto;min-height:34px;flex:1 1 210px}
+#topology-canvas{overflow:auto;min-height:320px;background-color:var(--panel);
+  background-image:radial-gradient(rgba(200,225,250,.05) 1px,transparent 1px);background-size:24px 24px}
+svg{display:block;margin:auto} .edge{fill:none;stroke:#466175;stroke-width:1.5}
+.node-label{fill:#edf5fc;font-size:13px}.svg-data{fill:var(--muted);font-size:11px}
+.svg-node{cursor:pointer;outline:none}.svg-node rect{fill:var(--raised);stroke:#3c5466}
+.svg-node:hover rect,.svg-node:focus rect,.svg-node.running rect{stroke:var(--cyan)}
+.corners{fill:none;stroke:var(--cyan);stroke-width:1;visibility:hidden}
+.svg-node.running .corners{visibility:visible}
+.dot{fill:var(--muted)} .running .dot{fill:var(--cyan);animation:breathe 1.7s ease-in-out infinite alternate}
+.done .dot{fill:var(--green)} .waiting .dot,.paused .dot{fill:var(--amber)} .failed .dot{fill:var(--red)}
+@keyframes breathe{to{opacity:.38}}
+#node-detail{position:fixed;inset:29px 0 34px auto;z-index:6;width:min(420px,100%);overflow:auto;
+  box-shadow:0 0 25px #000a;animation:slide .18s ease-out}
+@keyframes slide{from{transform:translateX(100%)}}
+dialog{color:inherit;padding:16px;width:min(550px,85vw)}dialog::backdrop{background:#0009}
+#command-list{display:grid;gap:4px;margin-top:8px}#command-list button{text-align:left}
+#terminal{position:fixed;inset:auto 0 0;z-index:7;padding:7px 14px;background:var(--raised);
+  border-top:1px solid var(--line);font:12px var(--mono)}
+#terminal summary{cursor:pointer;color:var(--cyan)}#terminal-log{max-height:120px;overflow:auto}
+.cursor{color:var(--cyan);animation:breathe .75s step-end infinite alternate}
+#toast{position:fixed;right:12px;bottom:44px;z-index:8;background:var(--raised);padding:8px;border:1px solid var(--line)}
+body.crt::after{content:"";position:fixed;inset:0;z-index:20;pointer-events:none;
+  background:repeating-linear-gradient(transparent 0 3px,rgba(0,0,0,.02) 3px 4px)}
+@media (prefers-reduced-motion:reduce){*,*::after,*::before{animation:none!important}}
+</style>
+<div class="tmux" aria-label="tmux 遥测">
+  <span>[18767::CORE]</span><span id="transport">POLL:2S</span><span>MEM <output id="host-memory">—</output></span>
+  <span>RUN <output id="run-label">—</output></span><button id="memory-alert" class="badge">待确认建议 (0)</button>
+  <button id="crt-toggle" aria-pressed="false">[CRT: OFF]</button><time id="clock"></time>
+</div>
+<nav class="tabs" aria-label="主视图">
+  <button data-view="monitor" aria-selected="true">监控复盘</button>
+  <button data-view="memory" aria-selected="false">记忆中枢</button>
+  <button data-view="topology" aria-selected="false">实时拓扑编队</button>
+  <button id="command-open" title="Ctrl+K / Cmd+K / /">命令面板 <kbd>Ctrl+K</kbd></button>
+</nav>
+<div id="monitor" class="view">
+<header><h1>DevPulse</h1><p id="status" role="status">Loading</p></header>
+<div class="grid" aria-label="Key metrics">
+<section>Site uptime<strong id="uptime">—</strong><small>Latest 50 checks</small></section>
+<section>Page views / Unique visitors<strong id="visits">—</strong></section>
+<section>Tasks<strong id="tasks">—</strong></section>
+<section>Total cost (CNY)<strong id="cost">—</strong></section>
+</div>
+<div class="grid">
+<section><h2>Site latency (ms)</h2><canvas id="latency" role="img" aria-label="Site latency over the latest checks"></canvas></section>
+<section><h2>Tasks by node</h2><canvas id="nodes" role="img" aria-label="Task totals by node"></canvas></section>
+</div>
+<section><h2>Recent ledger entries</h2><div class="scroll"><table>
+<thead><tr><th>Time</th><th>Worker</th><th>Action</th><th>Commit</th><th>Seconds</th><th>Cost (CNY)</th></tr></thead>
+<tbody id="entries"></tbody></table></div></section>
+</div>
+<section id="memory" class="view" hidden>
+  <h2>记忆中枢</h2>
+  <form id="unlock" class="controls"><label>管理密钥 <input id="api-key" type="password" autocomplete="off" required></label>
+    <button>连接</button><span id="auth-feedback" role="status"></span></form>
+  <div id="memory-content" hidden>
+    <h3 id="pending-title">待确认建议 (0)</h3><div id="proposals"></div>
+    <div id="memory-tabs" class="controls" aria-label="记忆文件"></div>
+    <div class="controls"><input id="memory-search" type="search" placeholder="关键词或标签" aria-label="筛选记忆">
+      <button id="raw-toggle">纯文本</button><button id="save-raw" hidden>保存纯文本</button></div>
+    <div id="memory-cards"></div><textarea id="raw-editor" aria-label="记忆文件原文" hidden></textarea>
+    <form id="quick-entry">
+      <select id="entry-file" aria-label="目标文件"></select><textarea id="entry-text" required placeholder="长期事实"></textarea>
+      <input id="entry-tags" placeholder="标签 a,b"><label><input id="entry-local" type="checkbox">local_only</label><button>录入</button>
+    </form>
+  </div>
+</section>
+<section id="topology" class="view" hidden>
+  <h2>实时拓扑编队</h2>
+  <div class="controls">
+    <label>运行 <select id="run-picker"><option value="latest">最新运行</option></select></label>
+    <button id="replay">▶ 重放轨迹</button>
+    <label>倍速 <select id="replay-speed"><option value="1">1x</option><option value="2">2x</option><option value="4">4x</option></select></label>
+    <output id="replay-clock" aria-live="off"></output>
+  </div>
+  <div id="topology-canvas" aria-label="拓扑容器"></div>
+</section>
+<section id="node-detail" hidden aria-label="节点详情">
+  <div class="controls"><button id="detail-close">关闭</button><button id="detail-raw">{ }</button><button id="detail-cli">$_</button></div>
+  <div id="detail-body"></div><pre id="node-json" hidden></pre><button id="wake-node" hidden>唤醒 / 重试</button>
+</section>
+<dialog id="commands" aria-label="命令面板">
+  <input id="command-search" autofocus placeholder="搜索命令" aria-label="搜索命令">
+  <div id="command-list"></div>
+</dialog>
+<details id="terminal">
+  <summary>18767@core:~$</summary><div id="terminal-log" role="log"></div><span class="cursor">█</span>
+</details>
+<output id="toast" hidden role="status"></output>
+<script>
+const byId = id => document.getElementById(id);
+let snapshot;
+function chart(id, points, bars) {
+  const canvas = byId(id);
+  const width = canvas.clientWidth, height = canvas.clientHeight;
+  const scale = window.devicePixelRatio || 1;
+  canvas.width = width * scale;
+  canvas.height = height * scale;
+  const ctx = canvas.getContext("2d");
+  ctx.scale(scale, scale);
+  ctx.font = "11px system-ui";
+  ctx.fillStyle = "#a8bacd";
+  if (!points.length) {
+    ctx.fillText("Awaiting measurements", 12, 20);
+    return;
+  }
+  const max = Math.max(1, ...points.map(point => point.value));
+  const left = 44, bottom = height - 28, top = 14;
+  const plotWidth = Math.max(1, width - left - 8);
+  const step = plotWidth / points.length;
+  const y = value => bottom - value / max * (bottom - top);
+  ctx.fillText(max.toFixed(max % 1 ? 1 : 0), 0, top + 4);
+  ctx.fillText("0", 0, bottom + 4);
+  ctx.strokeStyle = "#364252";
+  ctx.beginPath(); ctx.moveTo(left, top); ctx.lineTo(left, bottom);
+  ctx.lineTo(width, bottom); ctx.stroke();
+  ctx.fillStyle = ctx.strokeStyle = "#76dbc7";
+  ctx.beginPath();
+  points.forEach((point, i) => {
+    const x = left + step * (i + .5);
+    if (bars) {
+      ctx.fillRect(x - step * .32, y(point.value), step * .64, bottom - y(point.value));
+    } else if (i === 0) {
+      ctx.moveTo(x, y(point.value));
+      ctx.fillRect(x - 2, y(point.value) - 2, 4, 4);
+    } else {
+      ctx.lineTo(x, y(point.value));
+    }
+  });
+  ctx.stroke();
+  ctx.fillStyle = "#a8bacd";
+  ctx.textAlign = "center";
+  const interval = Math.max(1, Math.ceil(60 / step));
+  points.forEach((point, i) => {
+    if (i % interval === 0) ctx.fillText(point.label, left + step * (i + .5), bottom + 16, step * interval);
+  });
+}
+function drawCharts() {
+  if (!snapshot) return;
+  chart("latency", snapshot.recent_checks.map(row => ({
+    value: row.latency_ms, label: row.checked_at.slice(11, 16)
+  })), false);
+  chart("nodes", snapshot.by_node.map(row => ({value: row.task_count, label: row.worker})), true);
+}
+async function get(path) {
+  const response = await fetch(path, {signal: AbortSignal.timeout(5000)});
+  if (!response.ok) throw new Error("HTTP " + response.status);
+  return response.json();
+}
+async function refresh() {
+  try {
+    const [stats, ledger, status] = await Promise.all([
+      get("/api/stats"), get("/api/ledger/summary"), get("/api/status")
+    ]);
+    snapshot = ledger;
+    const checks = ledger.recent_checks;
+    const up = checks.filter(row => row.status_code >= 200 && row.status_code < 400).length;
+    byId("uptime").textContent = checks.length ? (up / checks.length * 100).toFixed(1) + "%" : "—";
+    byId("visits").textContent = stats.total_pv + " / " + stats.total_uv;
+    byId("tasks").textContent = ledger.task_count;
+    byId("cost").textContent = ledger.total_cost_cny.toFixed(2);
+    byId("status").textContent = status.state + " · " + ledger.active_nodes.length + " active nodes";
+    const rows = ledger.recent_entries.map(entry => {
+      const row = document.createElement("tr");
+      for (const name of ["logged_at", "worker", "action", "commit_id", "duration_sec", "cost_cny"]) {
+        row.insertCell().textContent = entry[name];
+      }
+      return row;
+    });
+    byId("entries").replaceChildren(...rows);
+    drawCharts();
+  } catch {
+    byId("status").textContent = "Unable to refresh";
+  }
+}
+window.addEventListener("resize", drawCharts);
+refresh();
+setInterval(refresh, 15000);
+</script>
+<script>
+const el = (tag, text, parent) => {
+  const node = document.createElement(tag);
+  if (text != null) node.textContent = text;
+  if (parent) parent.append(node);
+  return node;
+};
+const button = (parent, text, action) => {
+  const node = el("button", text, parent);
+  node.type = "button";
+  node.onclick = action;
+  return node;
+};
+const on = (id, event, handler) => byId(id).addEventListener(event, handler);
+const wakeable = node => ["waiting","paused","failed"].includes(node.status) &&
+  ["subagent","tool"].includes(node.node_type) && JSON.parse(node.detail_json || "{}").wake_supported !== false;
+let key = "", files = [], selectedFile = "KEY.md", raw = false, lastTree, selectedNode;
+let source, pollTimer, streamTimer, retryTimer, replayFrame, toastTimer;
+let connectionVersion = 0;
+const log = message => {
+  const output = byId("terminal-log");
+  el("div", new Date().toLocaleTimeString() + "  " + message, output);
+  if (output.childElementCount > 40) output.firstElementChild.remove();
+  output.scrollTop = output.scrollHeight;
+};
+function toast(message) {
+  log(message);
+  byId("toast").textContent = message;
+  byId("toast").hidden = false;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => byId("toast").hidden = true, 2500);
+}
+async function copy(command) {
+  try {
+    await navigator.clipboard.writeText(command);
+    toast("已复制 " + command);
+  } catch { toast(command); }
+}
+async function api(path, body, authenticated = false) {
+  const response = await fetch(path, {
+    method: body == null ? "GET" : "POST",
+    headers: {...(authenticated ? {"X-API-Key":key} : {}), ...(body == null ? {} : {"Content-Type":"application/json"})},
+    body: body == null ? undefined : JSON.stringify(body),
+    signal: AbortSignal.timeout(5000)
+  });
+  const result = await response.json();
+  if (!response.ok) throw new Error(typeof result.detail === "string" ? result.detail : "HTTP " + response.status);
+  return result;
+}
+function view(name) {
+  document.querySelectorAll(".view").forEach(node => node.hidden = node.id !== name);
+  document.querySelectorAll("[data-view]").forEach(node =>
+    node.setAttribute("aria-selected", String(node.dataset.view === name)));
+  if (name === "monitor") drawCharts();
+  if (name === "memory") (key ? loadMemory() : Promise.resolve()).catch(error => toast(error.message));
+  if (name !== "topology") byId("node-detail").hidden = true;
+  if (name === "topology" && lastTree) drawTree(lastTree.events);
+}
+document.querySelectorAll("[data-view]").forEach(node => node.onclick = () => view(node.dataset.view));
+on("memory-alert", "click", () => view("memory"));
+function crt() {
+  const enabled = document.body.classList.toggle("crt");
+  byId("crt-toggle").textContent = enabled ? "[CRT: ON]" : "[CRT: OFF]";
+  byId("crt-toggle").setAttribute("aria-pressed", enabled);
+}
+on("crt-toggle", "click", crt);
+function telemetry() {
+  api("/api/topology/telemetry").then(info => {
+    byId("host-memory").textContent = info.mem_free_mb == null ? "—" : info.mem_free_mb + " MiB";
+    byId("memory-alert").textContent = "待确认建议 (" + info.unread_count + ")";
+  }).catch(() => {});
+}
+setInterval(telemetry, 2000);
+telemetry();
+const clock = () => byId("clock").textContent = new Date().toLocaleTimeString("zh-CN", {hour12:false});
+setInterval(clock, 1000);
+clock();
+
+const writeMemory = async (path, payload) => {
+  try {
+    await api("/api/memory" + path, payload, true);
+    await loadMemory();
+    telemetry();
+    toast("记忆操作已完成");
+    return true;
+  } catch (error) { toast(error.message); return false; }
+};
+function option(select, value, text = value) {
+  el("option", text, select).value = value;
+}
+function jsonToggle(pane, data) {
+  pane.textContent = JSON.stringify(data, null, 2);
+  pane.hidden = !pane.hidden;
+}
+async function loadMemory() {
+  const [records, pending] = await Promise.all([
+    api("/api/memory/files", null, true), api("/api/memory/proposals", null, true)
+  ]);
+  files = records.files;
+  byId("memory-content").hidden = false;
+  byId("pending-title").textContent = "待确认建议 (" + pending.unread_count + ")";
+  const list = byId("proposals");
+  list.replaceChildren();
+  if (!pending.proposals.length) el("p", "没有待确认的建议", list);
+  for (const proposal of pending.proposals) {
+    const card = el("article", null, list);
+    el("b", "#" + proposal.id + " · " + proposal.target_file, card);
+    el("pre", proposal.content, card);
+    if (proposal.reason) el("p", proposal.reason, card);
+    const controls = el("div", null, card);
+    controls.className = "controls";
+    const select = el("select", null, controls);
+    select.setAttribute("aria-label", "调整提案目标文件");
+    files.filter(file => !file.archived).forEach(file => option(select, file.name));
+    select.value = proposal.target_file;
+    const path = "/proposals/" + proposal.id + "/decide";
+    button(controls, "批准落库", () => writeMemory(path, {action:"approve",target_file:select.value}));
+    button(controls, "驳回", () => writeMemory(path, {action:"reject"}));
+    button(controls, "$_", () => copy("18767 mem approve " + proposal.id + " --file " + select.value));
+  }
+  const quick = byId("entry-file"), previous = quick.value || "KEY.md";
+  quick.replaceChildren();
+  files.filter(file => !file.archived).forEach(file => option(quick, file.name));
+  quick.value = previous;
+  renderMemory();
+}
+function renderMemory() {
+  const tabs = byId("memory-tabs");
+  tabs.replaceChildren();
+  for (const record of files) {
+    button(tabs, record.name, () => { selectedFile = record.name; renderMemory(); })
+      .setAttribute("aria-selected", String(record.name === selectedFile));
+  }
+  const file = files.find(record => record.name === selectedFile);
+  if (!file) return;
+  const editor = byId("raw-editor"), cards = byId("memory-cards");
+  editor.hidden = !raw;
+  editor.readOnly = file.archived;
+  editor.value = file.raw;
+  byId("save-raw").hidden = !raw || file.archived;
+  byId("raw-toggle").textContent = raw ? "结构化卡片" : "纯文本";
+  cards.hidden = raw;
+  filterMemory();
+}
+function filterMemory() {
+  const file = files.find(record => record.name === selectedFile);
+  const cards = byId("memory-cards");
+  cards.replaceChildren();
+  if (!file) return;
+  const words = byId("memory-search").value.toLowerCase().trim().split(/\s+/).filter(Boolean);
+  const entries = file.entries.filter(entry => words.every(word => (
+    entry.content + " " + entry.tags.join(" ") + " " + entry.id
+  ).toLowerCase().includes(word)));
+  if (!entries.length) el("p", "没有匹配的条目", cards);
+  for (const entry of entries) {
+    const card = el("article", null, cards), controls = el("div", null, card);
+    controls.className = "controls mono";
+    el("span", entry.id + " · " + entry.ts + " · " + entry.scope + " · " + entry.tags.join(", "), controls);
+    const payload = el("pre", null, card);
+    payload.hidden = true;
+    button(controls, "{ }", () => jsonToggle(payload, entry));
+    if (!file.archived) {
+      button(controls, "$_", () => copy("18767 mem archive --file " + file.name + " --id " + entry.id));
+      button(controls, "归档", () => writeMemory("/archive", {target_file:file.name,id:entry.id}));
+    } else {
+      button(controls, "$_", () => copy("18767 mem pending --status archived --json"));
+    }
+    el("p", entry.content, card);
+  }
+}
+on("unlock", "submit", async event => {
+  event.preventDefault();
+  key = byId("api-key").value;
+  try {
+    await loadMemory();
+    byId("api-key").value = "";
+    byId("auth-feedback").textContent = "已连接";
+  } catch (error) {
+    key = "";
+    byId("memory-content").hidden = true;
+    byId("auth-feedback").textContent = error.message;
+  }
+});
+on("raw-toggle", "click", () => { raw = !raw; renderMemory(); });
+on("memory-search", "input", filterMemory);
+on("save-raw", "click", () => writeMemory("/files/save", {target_file:selectedFile,text:byId("raw-editor").value}));
+on("quick-entry", "submit", async event => {
+  event.preventDefault();
+  if (await writeMemory("/entries", {target_file:byId("entry-file").value, content:byId("entry-text").value,
+    tags:byId("entry-tags").value, local_only:byId("entry-local").checked})) byId("entry-text").value = "";
+});
+
+function svgElement(tag, attrs, parent) {
+  const item = document.createElementNS("http://www.w3.org/2000/svg", tag);
+  Object.entries(attrs).forEach(([name, value]) => item.setAttribute(name, value));
+  parent.append(item);
+  return item;
+}
+function drawTree(events) {
+  const host = byId("topology-canvas");
+  host.replaceChildren();
+  if (!events.length) { el("p", "等待拓扑节点", host); return; }
+  let column = 0, maxDepth = 0;
+  const linked = new Map(events.map(node => [node.node_id,{node,children:[]}]));
+  const roots = [];
+  for (const item of linked.values()) {
+    if (!item.node.parent_id) roots.push(item);
+    else linked.get(item.node.parent_id)?.children.push(item);
+  }
+  function position(item, depth) {
+    item.y = 24 + depth * 108;
+    maxDepth = Math.max(maxDepth, depth);
+    item.children.forEach(child => position(child, depth + 1));
+    item.x = item.children.length ? (item.children[0].x + item.children.at(-1).x) / 2 : 110 + column++ * 218;
+  }
+  roots.forEach(root => position(root, 0));
+  const svg = svgElement("svg", {width:Math.max(220,column * 218),height:116 + maxDepth * 108}, host);
+  for (const item of linked.values()) {
+    for (const child of item.children) {
+      svgElement("path", {class:"edge",d:"M " + item.x + " " + (item.y+60) +
+        " V " + (item.y+84) + " H " + child.x + " V " + child.y}, svg);
+    }
+  }
+  for (const item of linked.values()) {
+    const node = item.node;
+    if (item.x == null) continue;
+    const group = svgElement("g", {class:"svg-node " + node.status,tabindex:0,role:"button",
+      "aria-label":node.name + " " + node.status,transform:"translate(" + (item.x-99) + "," + item.y + ")"}, svg);
+    svgElement("rect", {width:198,height:60,rx:2}, group);
+    svgElement("path", {class:"corners",d:"M0 6V0H6 M192 0H198V6 M0 54V60H6 M192 60H198V54"}, group);
+    svgElement("circle", {class:"dot",cx:13,cy:17,r:4}, group);
+    svgElement("text", {x:24,y:21,class:"node-label"}, group).textContent = node.name.slice(0,18);
+    svgElement("text", {x:10,y:40,class:"svg-data"}, group).textContent =
+      [node.role_tag, node.status, node.progress_text].filter(Boolean).join(" · ").slice(0,32);
+    group.onclick = () => detail(node);
+    group.onkeydown = event => {
+      if (["Enter"," "].includes(event.key)) { event.preventDefault(); detail(node); }
+    };
+  }
+}
+function timeValue(value) {
+  return Date.parse(value.includes("T") ? value : value.replace(" ", "T") + "Z");
+}
+function detail(node) {
+  selectedNode = node;
+  const body = byId("detail-body");
+  body.replaceChildren();
+  el("h2", node.name, body);
+  el("code", node.node_id, body);
+  const duration = Math.max(0, (node.finished_at ? timeValue(node.finished_at) : Date.now()) - timeValue(node.started_at));
+  el("p", [node.status, node.progress_text, node.model_name, (duration / 1000).toFixed(2) + "s"].filter(Boolean).join(" · "), body);
+  el("p", node.message, body);
+  let payload;
+  try { payload = JSON.parse(node.detail_json); } catch { payload = {}; }
+  el("pre", JSON.stringify(payload, null, 2), body);
+  byId("node-json").hidden = true;
+  byId("wake-node").hidden = !wakeable(node);
+  byId("node-detail").hidden = false;
+}
+async function wake(node) {
+  if (!key) { view("memory"); byId("api-key").focus(); toast("请输入管理密钥后唤醒"); return; }
+  try {
+    await api("/api/topology/node/" + encodeURIComponent(node.node_id) + "/wake", {}, true);
+    toast("已请求唤醒 " + node.node_id);
+  } catch (error) { toast(error.message); }
+}
+on("detail-close", "click", () => byId("node-detail").hidden = true);
+on("detail-raw", "click", () => jsonToggle(byId("node-json"), selectedNode));
+on("detail-cli", "click", () => copy(wakeable(selectedNode) ? "18767 topology wake " + selectedNode.node_id :
+  "18767 topology show --run-id " + selectedNode.run_id + " --json"));
+on("wake-node", "click", () => wake(selectedNode));
+function applyTree(tree) {
+  const changed = lastTree?.run_id !== tree.run_id;
+  lastTree = tree;
+  byId("run-label").textContent = tree.run_id || "—";
+  if (changed) updateRuns();
+  if (byId("topology").hidden || replayFrame) return;
+  drawTree(tree.events);
+}
+async function updateRuns() {
+  try {
+    const {runs} = await api("/api/topology/runs"), picker = byId("run-picker"), selected = picker.value;
+    picker.replaceChildren();
+    option(picker, "latest", "最新运行");
+    runs.forEach(run => option(picker, run.run_id, run.run_id + " · " + run.status));
+    if ([...picker.options].some(item => item.value === selected)) picker.value = selected;
+  } catch {}
+}
+function startStream() {
+  const version = ++connectionVersion;
+  let pollBusy = false;
+  source?.close();
+  clearInterval(pollTimer);
+  clearTimeout(streamTimer);
+  clearTimeout(retryTimer);
+  const query = "?run_id=" + encodeURIComponent(byId("run-picker").value);
+  const fallback = () => {
+    if (version !== connectionVersion || pollTimer) return;
+    source?.close();
+    clearTimeout(streamTimer);
+    byId("transport").classList.remove("live");
+    byId("transport").textContent = "POLL:2S";
+    const poll = async () => {
+      if (pollBusy) return;
+      pollBusy = true;
+      try {
+        const tree = await api("/api/topology/tree" + query);
+        if (version === connectionVersion) applyTree(tree);
+      } catch {} finally { pollBusy = false; }
+    };
+    poll();
+    pollTimer = setInterval(poll, 2000);
+    retryTimer = setTimeout(startStream, 20000);
+  };
+  pollTimer = undefined;
+  if (!window.EventSource) { fallback(); return; }
+  source = new EventSource("/api/topology/stream" + query);
+  const armTimeout = () => { clearTimeout(streamTimer); streamTimer = setTimeout(fallback, 15000); };
+  source.addEventListener("topology", event => {
+    if (version !== connectionVersion) return;
+    try {
+      applyTree(JSON.parse(event.data));
+      byId("transport").textContent = "SSE:LIVE";
+      byId("transport").classList.add("live");
+      armTimeout();
+    } catch { fallback(); }
+  });
+  source.addEventListener("heartbeat", armTimeout);
+  source.onerror = fallback;
+  armTimeout();
+}
+on("run-picker", "change", () => { cancelAnimationFrame(replayFrame); replayFrame = undefined; startStream(); });
+function replay() {
+  if (!lastTree?.events.length) { toast("当前运行没有可重放轨迹"); return; }
+  cancelAnimationFrame(replayFrame);
+  const events = lastTree.events;
+  const start = Math.min(...events.map(node => timeValue(node.started_at)));
+  const end = Math.max(...events.map(node => timeValue(node.finished_at || node.updated_at)));
+  let previous = performance.now(), now = start;
+  const draw = tick => {
+    now = Math.min(end, now + (tick - previous) * Number(byId("replay-speed").value));
+    previous = tick;
+    drawTree(events.filter(node => timeValue(node.started_at) <= now).map(node => ({
+      ...node, status:timeValue(node.finished_at || node.updated_at) <= now ? node.status : "running"
+    })));
+    byId("replay-clock").textContent = "+" + ((now-start)/1000).toFixed(1) + "s";
+    if (now < end) replayFrame = requestAnimationFrame(draw);
+    else { replayFrame = undefined; drawTree(lastTree.events); }
+  };
+  replayFrame = requestAnimationFrame(draw);
+}
+on("replay", "click", replay);
+updateRuns();
+startStream();
+
+const actions = [
+  ["监控复盘 monitor", () => view("monitor")], ["记忆中枢 memory", () => view("memory")],
+  ["实时拓扑 topology", () => view("topology")], ["重放轨迹 replay", () => { view("topology"); replay(); }],
+  ["快搜记忆 search", () => { view("memory"); (key ? byId("memory-search") : byId("api-key")).focus(); }],
+  ["切换 CRT 扫描线", crt],
+  ["唤醒等待子代理 wake", () => {
+    const node = lastTree?.events.find(wakeable);
+    if (node) wake(node); else toast("没有等待唤醒的子代理");
+  }]
+];
+const palette = byId("commands");
+let matching = [], commandIndex = 0;
+function matches(query, name) {
+  let position = 0;
+  for (const char of query.toLowerCase().replace(/\s/g,"")) {
+    position = name.toLowerCase().indexOf(char, position) + 1;
+    if (!position) return false;
+  }
+  return true;
+}
+function commandList(reset = true) {
+  if (reset) commandIndex = 0;
+  matching = actions.filter(action => matches(byId("command-search").value, action[0]));
+  const list = byId("command-list");
+  list.replaceChildren();
+  matching.forEach(([name, action], index) =>
+    button(list, name, () => { palette.close(); action(); })
+      .setAttribute("aria-selected", String(index === commandIndex)));
+}
+function openCommands() {
+  if (!palette.open) palette.showModal();
+  byId("command-search").value = "";
+  commandList();
+  byId("command-search").focus();
+}
+on("command-open", "click", openCommands);
+on("command-search", "input", () => commandList());
+on("command-search", "keydown", event => {
+  if (["ArrowDown","ArrowUp"].includes(event.key) && matching.length) {
+    event.preventDefault();
+    commandIndex = (commandIndex + (event.key === "ArrowDown" ? 1 : matching.length - 1)) % matching.length;
+    commandList(false);
+  } else if (event.key === "Enter" && matching[commandIndex]) {
+    event.preventDefault();
+    const action = matching[commandIndex][1];
+    palette.close();
+    action();
+  }
+});
+document.addEventListener("keydown", event => {
+  const shortcut = (event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k";
+  const slash = event.key === "/" && !event.target.matches("input,textarea,select,[contenteditable]");
+  if (shortcut || slash) { event.preventDefault(); openCommands(); }
+});
+</script>
+</html>

@@ -1,0 +1,59 @@
+{
+  "schema": "pai.asset-record/v1",
+  "record_id": "asset-syn-ecs-01",
+  "observed_at": "2026-11-16",
+  "region": "cn-shanghai",
+  "source": "human-measured-baseline",
+  "redaction": {
+    "policy": "pai.asset-mask/v1",
+    "withheld": [
+      "instance_id",
+      "host_name",
+      "public_ip",
+      "private_ip",
+      "login"
+    ]
+  },
+  "fields": {
+    "os": {
+      "value": "Ubuntu 26.04",
+      "unit": "text"
+    },
+    "cpu_vcpu": {
+      "value": 2,
+      "unit": "count"
+    },
+    "memory_allocated_gib": {
+      "value": 2,
+      "unit": "GiB"
+    },
+    "memory_visible_gib": {
+      "value": 1.7,
+      "unit": "GiB"
+    },
+    "memory_available_gib": {
+      "value": 1.2,
+      "unit": "GiB"
+    },
+    "swap_gib": {
+      "value": 0,
+      "unit": "GiB"
+    },
+    "root_disk_gb": {
+      "value": 40,
+      "unit": "GB"
+    },
+    "root_disk_available_gb": {
+      "value": 35,
+      "unit": "GB"
+    },
+    "root_disk_used_pct": {
+      "value": 8,
+      "unit": "percent"
+    },
+    "net_bandwidth_mbps": {
+      "value": 3,
+      "unit": "Mbps"
+    }
+  }
+}

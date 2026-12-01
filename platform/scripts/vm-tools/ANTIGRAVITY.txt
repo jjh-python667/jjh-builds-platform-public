@@ -1,0 +1,12 @@
+Google Antigravity for Windows x64
+
+Official page: https://antigravity.google/download
+
+The host download script saves the official Windows x64 App when it can
+verify the package's Google LLC publisher signature. The install script
+shows the local path after it installs the four other packages.
+
+Use the normal interactive Antigravity setup in the VM. For the standalone
+IDE edition or if the automatic App download is unavailable, choose the
+appropriate official Windows x64 download yourself. You can keep that
+installer alongside this note and launch it manually in the VM.

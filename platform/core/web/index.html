@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JJH Builds · Control Center</title>
+<link rel="stylesheet" href="/console.css">
+<script src="/console.js" defer></script>
+</head>
+<body>
+<aside>
+  <div class="brand"><span class="logo">J</span><strong>JJH Builds<small>Control Center</small></strong></div>
+  <nav aria-label="Workspace">
+    <button data-page="dashboard" aria-current="page">Dashboard</button>
+    <button data-page="agents">Agent Management</button>
+    <button data-page="tasks">Task Center</button>
+    <button data-page="executions">Execution Monitor</button>
+    <button data-page="approvals">Approval Center</button>
+    <button data-page="audit">Audit Logs</button>
+    <button data-page="models">Model Management</button>
+  </nav>
+  <div class="environment"><span></span> Local Mock environment</div>
+</aside>
+<main>
+  <header><div><p class="project">PROJECT / DEMO</p><h1 id="heading">Dashboard</h1></div>
+  <form id="connect"><label for="token">Local access key</label><div class="inline">
+      <input id="token" type="password" autocomplete="off" required><button>Connect</button>
+  </div></form><button id="disconnect" type="button" hidden>Disconnect</button></header>
+  <div id="notice" role="status">Connect with a local operator or reviewer key.</div>
+  <section id="content" aria-labelledby="heading"></section>
+</main>
+</body>
+</html>

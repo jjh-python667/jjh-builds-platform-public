@@ -1,0 +1,9 @@
+{
+  "account_programs": [
+    "${GUEST_PLATFORM_ROOT}/Apps/Antigravity/Antigravity.exe",
+    "${GUEST_PLATFORM_ROOT}/Apps/Fingerprint/Fingerprint.exe"
+  ],
+  "probe_programs": ["${PYTHON_HOME}/pythonw.exe", "${PYTHON_HOME}/python.exe"],
+  "uplink_interfaces": ["Ethernet"],
+  "clash_service": "REPLACE_WITH_CLASH_SERVICE"
+}

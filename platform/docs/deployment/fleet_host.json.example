@@ -1,0 +1,12 @@
+{
+  "root": "${CANARY_ROOT}/fleet",
+  "lease_directory": "${CANARY_ROOT}/lease",
+  "secrets_path": "${CANARY_ROOT}/secrets/vm_fleet.json",
+  "heartbeat_timeout_s": 30,
+  "vboxmanage": "${PROGRAM_FILES}/Oracle/VirtualBox/VBoxManage.exe",
+  "vm_uuids": {
+    "vm_1": "00000000-0000-0000-0000-000000000000",
+    "vm_2": "00000000-0000-0000-0000-000000000000",
+    "vm_3": "00000000-0000-0000-0000-000000000000"
+  }
+}

@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>18767 // SOVEREIGN · JJH Builds Control Center</title>
+<link rel="stylesheet" href="/v24.css">
+<script src="/v24.js" defer></script>
+</head>
+<body class="sovereign-shell">
+<svg id="svg-ns-ref" hidden aria-hidden="true"></svg>
+<svg class="obsidian-grain" aria-hidden="true">
+  <filter id="obsidian-noise">
+    <feTurbulence type="fractalNoise" baseFrequency="0.82" numOctaves="3" stitchTiles="stitch"></feTurbulence>
+  </filter>
+  <rect width="100%" height="100%" filter="url(#obsidian-noise)"></rect>
+</svg>
+<div id="photon-layer" class="photon-layer" aria-hidden="true"></div>
+
+<header id="sovereign-hud" class="hud-bar" role="banner">
+  <div class="hud-left">
+    <div class="brand" title="18767 // SOVEREIGN · JJH Builds Engineering Platform">
+      <span class="logo" aria-hidden="true">
+        <svg viewBox="0 0 18 18" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="square" stroke-linejoin="miter">
+          <path d="M9 1.5L16.5 9L9 16.5L1.5 9Z"></path>
+          <path d="M9 5.5V12.5M5.5 9H12.5"></path>
+        </svg>
+      </span>
+      <span class="brand-lockup">
+        <strong class="brand-code">18767 <span class="brand-sep">//</span> SOVEREIGN</strong>
+        <small id="brand-sub">V4.0 控制台</small>
+      </span>
+    </div>
+
+    <nav class="hud-nav" aria-label="Control center modules">
+      <span class="nav-group-label sr-only" data-i18n="nav.groupPrimary">核心工作区</span>
+      <div class="primary-nav">
+        <button type="button" data-module="overview" aria-current="page"><span class="nav-idx">[01]</span><span class="nav-text">一键开工</span></button>
+        <button type="button" data-module="local-vms"><span class="nav-idx">[02]</span><span class="nav-text">桌面大号</span></button>
+        <button type="button" data-module="browser"><span class="nav-idx">[03]</span><span class="nav-text">网页账号</span></button>
+        <button type="button" data-module="dual-track"><span class="nav-idx">[04]</span><span class="nav-text">IP防撞表</span></button>
+        <button type="button" data-module="dispatch"><span class="nav-idx">[05]</span><span class="nav-text">AI派单</span></button>
+        <button type="button" data-module="ai-eco"><span class="nav-idx">[06]</span><span class="nav-text">AI生态</span></button>
+      </div>
+      <details id="ops-nav-group" class="ops-nav-group">
+        <summary>
+          <svg viewBox="0 0 14 14" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="square" aria-hidden="true">
+            <rect x="1.5" y="1.5" width="4" height="4"></rect>
+            <rect x="8.5" y="1.5" width="4" height="4"></rect>
+            <rect x="1.5" y="8.5" width="4" height="4"></rect>
+            <rect x="8.5" y="8.5" width="4" height="4"></rect>
+          </svg>
+          <span data-i18n="nav.groupSystem">OPS</span>
+          <span class="ops-expand-hint" data-i18n="nav.expand"></span>
+          <span class="ops-collapse-hint" data-i18n="nav.collapse"></span>
+        </summary>
+        <div class="ops-nav-list">
+          <button type="button" data-module="quota">Quota Router</button>
+          <button type="button" data-module="antigravity">Antigravity Node</button>
+          <button type="button" data-module="tasks">Task Center</button>
+          <button type="button" data-module="approvals">Approval Center</button>
+          <button type="button" data-module="projects">Projects</button>
+          <button type="button" data-module="agents">Agent Registry</button>
+          <button type="button" data-module="cage">ClaudeCage</button>
+          <button type="button" data-module="executions">Execution Monitor</button>
+          <button type="button" data-module="handoffs">Handoff Center</button>
+          <button type="button" data-module="messages">Messages</button>
+          <button type="button" data-module="services">Services</button>
+          <button type="button" data-module="alerts">Alerts</button>
+          <button type="button" data-module="models">Model Management</button>
+          <button type="button" data-module="costs">Cost Analytics</button>
+          <button type="button" data-module="audit">Audit Logs</button>
+          <button type="button" data-module="locks">Workspace Locks</button>
+          <button type="button" data-module="outbox">Notification Outbox</button>
+          <button type="button" data-module="health">Health</button>
+          <button type="button" data-module="config">Configuration</button>
+        </div>
+      </details>
+    </nav>
+  </div>
+
+  <div id="hud-memory" class="hud-memory" aria-label="Host available memory ruler">
+    <div class="hud-mem-top">
+      <span class="micro-label">HOST_RAM</span>
+      <span id="hud-mem-readout" class="hud-mem-readout num">— / — GiB</span>
+      <span id="hud-mem-mode" class="chamfer-tag tone-muted">STANDBY</span>
+    </div>
+    <div class="hud-mem-visual">
+      <div id="hud-mem-ruler" class="mem-ruler">
+        <div id="hud-mem-fill" class="mem-fill"></div>
+        <span id="hud-mem-mark-serial" class="mem-mark mark-hard" title="Serial / Hard-Lock"></span>
+        <span id="hud-mem-mark-pipe" class="mem-mark mark-pipe" title="Pipeline Threshold"></span>
+      </div>
+      <svg id="hud-mem-scope" class="hud-scope" viewBox="0 0 52 14" width="52" height="14" aria-hidden="true">
+        <line x1="0" y1="7" x2="52" y2="7" class="scope-grid"></line>
+        <line x1="17" y1="0" x2="17" y2="14" class="scope-grid-v"></line>
+        <line x1="35" y1="0" x2="35" y2="14" class="scope-grid-v"></line>
+        <polygon id="hud-mem-area" class="scope-area" points="0,14 0,7 50,7 50,14"></polygon>
+        <polyline id="hud-mem-wave" class="scope-wave" points="0,7 50,7" fill="none"></polyline>
+        <circle id="hud-mem-head" class="scope-head" cx="50" cy="7" r="1.6"></circle>
+      </svg>
+    </div>
+  </div>
+
+  <div class="hud-right">
+    <div id="hud-sovereign" class="sovereign-crest is-idle" title="Single-Active Sovereign Lease">
+      <svg viewBox="0 0 12 12" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="square" aria-hidden="true">
+        <path d="M6 1L11 6L6 11L1 6Z"></path>
+      </svg>
+      <span id="hud-sovereign-text" class="num">STANDBY :: NO_LEASE</span>
+    </div>
+    <div id="hud-bus-status" class="bus-pill is-idle" title="Control Plane Bus Status">
+      <span class="bus-dot" aria-hidden="true"></span>
+      <span id="hud-bus-label" class="micro-label">BUS_IDLE</span>
+    </div>
+  </div>
+</header>
+
+<div id="signal-banner" class="signal-banner" role="alert" hidden>
+  <span class="signal-dot" aria-hidden="true"></span>
+  <span id="signal-banner-text" class="num">[SIGNAL_LOST :: RECONNECTING...]</span>
+  <button type="button" id="signal-retry" class="small">RETRY NOW</button>
+</div>
+
+<main class="tactical-main">
+  <section class="command-strip" aria-label="Session and View Header">
+    <div class="header-title">
+      <h1 id="heading">一键开工</h1>
+      <div class="status-inline">
+        <div id="notice" role="status">Connect with a V2.4 operator or reviewer token to load live data.</div>
+        <div id="meta" class="meta num">Not connected.</div>
+      </div>
+    </div>
+    <div class="header-right">
+      <div class="session">
+        <form id="connect">
+          <label for="token" id="token-label" class="sr-only">Operator or Reviewer Bearer token</label>
+          <div class="inline">
+            <span class="input-prefix" aria-hidden="true">▸</span>
+            <input id="token" type="password" autocomplete="off" spellcheck="false" required>
+            <button type="submit" class="primary" id="connect-btn">Connect</button>
+          </div>
+        </form>
+        <div id="session-actions" class="inline" hidden>
+          <span class="badge readonly" id="scope-pill">SCOPE-CHECKED</span>
+          <span class="badge readonly num" id="account-pill" hidden>—</span>
+          <button type="button" id="refresh" class="small">Refresh</button>
+          <label class="auto"><input type="checkbox" id="auto"> <span id="auto-label">Auto-refresh (30s)</span></label>
+          <button type="button" id="disconnect" class="small danger">Disconnect</button>
+        </div>
+      </div>
+      <button type="button" id="lang-toggle" class="lang-btn small" aria-label="Switch language">简体中文 / English</button>
+    </div>
+  </section>
+
+  <div id="partial-banner" class="feedback-banner warn" hidden></div>
+  <section id="content" aria-labelledby="heading"></section>
+
+  <footer id="footer-bar">
+    <strong>本机控制台。</strong> 操作由服务端校验权限，控制台令牌仅保留在当前会话内存中。
+  </footer>
+</main>
+
+<section id="blackbox-dock" class="blackbox-dock is-collapsed" aria-label="Live Control Blackbox">
+  <div class="blackbox-bar">
+    <div class="blackbox-title-group">
+      <button type="button" id="blackbox-toggle" class="blackbox-toggle small" aria-expanded="false">
+        <span class="bb-chevron" aria-hidden="true">▴</span>
+        <span class="micro-label">BLACKBOX // TAIL -F</span>
+      </button>
+      <span id="blackbox-count" class="bb-count num">0</span>
+      <button type="button" id="blackbox-pause" class="small bb-pill" title="Space to toggle">[LIVE]</button>
+    </div>
+    <div class="blackbox-controls">
+      <div class="bb-filters" role="group" aria-label="Log filters">
+        <button type="button" class="bb-filter is-active" data-bb-filter="ALL">[ALL]</button>
+        <button type="button" class="bb-filter" data-bb-filter="vm_1">[VM-1]</button>
+        <button type="button" class="bb-filter" data-bb-filter="vm_2">[VM-2]</button>
+        <button type="button" class="bb-filter" data-bb-filter="vm_3">[VM-3]</button>
+        <button type="button" class="bb-filter" data-bb-filter="WARN_ERR">[WARN/ERR]</button>
+      </div>
+      <div class="bb-search-wrap">
+        <span class="bb-slash" aria-hidden="true">/</span>
+        <input id="blackbox-search" type="text" class="bb-search" placeholder="FILTER STREAM..." autocomplete="off" spellcheck="false" aria-label="Filter blackbox log">
+      </div>
+      <button type="button" id="blackbox-copy" class="small bb-pill">[COPY]</button>
+      <span class="kbd-hints" aria-hidden="true">[1-6] TAB · [/] LOG · [SPACE] PAUSE · [ESC] RESET</span>
+    </div>
+  </div>
+  <div id="blackbox-stream" class="blackbox-stream num" role="log" aria-live="polite"></div>
+</section>
+
+<div id="drawer-host" class="drawer-host" hidden></div>
+<div id="fleet-drawer-host" class="drawer-host fleet-drawer-host" hidden></div>
+<div id="evidence-lightbox" class="lightbox-host" hidden role="dialog" aria-modal="true" aria-label="Quarantine Evidence"></div>
+</body>
+</html>

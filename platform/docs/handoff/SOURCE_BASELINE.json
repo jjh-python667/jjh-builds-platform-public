@@ -1,0 +1,14 @@
+{
+  "created_at": "2026-11-18T23:17:40+08:00",
+  "source_working_copy": "${WORKSPACE_ROOT}\\2026-11-18\\new-chat-6\\work\\jjh-builds-platform",
+  "protected_new_chat_5_live": "${WORKSPACE_ROOT}\\2026-11-18\\new-chat-5\\work\\jjh-builds-platform",
+  "pre_switch_live_backup": "${WORKSPACE_ROOT}\\2026-11-18\\new-chat-7\\backups\\pre-switch-live\\live-v22-mock-before-new-chat-6.sqlite3",
+  "pre_switch_live_backup_sha256": "9f04ddec224ab4cb7e7f5b17e530cd66b6b1b6329ecd47a4918d85d5df48df19",
+  "before_screenshots_dir": "${WORKSPACE_ROOT}\\2026-11-18\\new-chat-7\\before-screenshots",
+  "protected_stable_baseline": "${WORKSPACE_ROOT}\\jjh-builds-platform-v261",
+  "v261_git_branch": "feature/v2.6.1-p1-remediation",
+  "v261_git_head": "e96f05849f770f04cd367c7dbcf023a8e1619021",
+  "dedicated_d_runtime_root": "${WORKSPACE_ROOT}\\2026-11-18\\new-chat-7\\work\\jjh-runtime-d",
+  "preview_port": 18767,
+  "protected_previous_live_port": 18765
+}

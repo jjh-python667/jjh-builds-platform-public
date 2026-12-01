@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>JJH Browser · 隔离存储实测探针 (localhost)</title>
+  <link rel="stylesheet" href="/v24.css">
+  <script src="/v24/probe.js" defer></script>
+</head>
+<body class="standalone-page">
+  <header>
+    <div>
+      <div class="eyebrow">JJH BROWSER · ISOLATION & PERSISTENCE PROBE</div>
+      <h1>多配置 Cookie 与 localStorage 隔离实测页</h1>
+    </div>
+    <div class="session-right">
+      <div class="session-bar">
+        <a class="ghost" href="/v24/env">环境诊断</a>
+        <a class="ghost" href="/v24/">返回控制台</a>
+      </div>
+    </div>
+  </header>
+  <main class="standalone-main">
+    <article class="panel">
+      <h2>当前窗口隔离状态</h2>
+      <p class="note">用于验证同一 localhost 源下不同配置 A/B 的 HttpOnly Cookie 与 localStorage 相互隔离与重开持久化。</p>
+      <div class="inline-form">
+        <input id="probe-val" placeholder="输入写入标记值（如 PROFILE_A_TOKEN）">
+        <button id="probe-write" type="button" class="primary">写入 Cookie + localStorage</button>
+        <button id="probe-refresh" type="button" class="ghost">重新读取</button>
+      </div>
+      <table>
+        <thead><tr><th>存储项</th><th>当前读取值</th></tr></thead>
+        <tbody>
+          <tr><td>HTTP HttpOnly Cookie (<code>jjh_ab_probe</code>)</td><td id="cookie-val" class="mono">empty</td></tr>
+          <tr><td><code>localStorage['jjh_ab_probe']</code></td><td id="storage-val" class="mono">empty</td></tr>
+        </tbody>
+      </table>
+    </article>
+  </main>
+</body>
+</html>

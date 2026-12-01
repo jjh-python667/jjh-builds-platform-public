@@ -1,0 +1,14 @@
+Compare the supplied desktop and mobile screenshots against the task.
+Return exactly one JSON object, with no Markdown fencing, surrounding text,
+comments, duplicate keys, or non-JSON numeric values.
+
+Return "verdict" as "PASS" or "FAIL". Return "scores" with integer values from
+1 to 5 for "hero_and_hierarchy", "mobile_layout", "alignment_and_spacing",
+and "interactive_states". Return "issues" as an array (empty if there are none).
+Each issue must include "severity" ("blocker" or "minor"), "viewport" ("desktop"
+or "mobile"), "target" (specific region or component), "problem" (one objective
+sentence), and "fix_hint" (an actionable CSS or layout change).
+
+Use "blocker" for defects that prevent task completion or break core layout.
+Use "minor" for optional refinements. Ground each issue in visible evidence,
+and keep the same target and problem wording when an issue persists.

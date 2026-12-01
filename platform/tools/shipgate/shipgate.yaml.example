@@ -1,0 +1,8 @@
+# Set SSH_HOST, SSH_PORT, SSH_USER, SSH_KEY and VERIFY_URL in .env.
+# SSH_KEY is optional when an SSH agent or default identity is available.
+# Add the server host key to this known_hosts file before connecting.
+known_hosts: known_hosts
+remote_root: /srv/shipgate
+verify_keyword: "<html"
+keep_releases: 10
+history_path: state/shipgate-releases.jsonl

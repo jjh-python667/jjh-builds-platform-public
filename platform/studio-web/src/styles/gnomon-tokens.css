@@ -1,0 +1,80 @@
+@font-face {
+  font-family: Atelier Latin;
+  src: local("Georgia"), local("Liberation Serif");
+  size-adjust: 100%;
+  ascent-override: 89%;
+  descent-override: 22%;
+}
+@font-face {
+  font-family: Atelier Song;
+  src: local("SimSun"), local("Songti SC"), local("Noto Serif CJK SC");
+  size-adjust: 102%;
+  ascent-override: 86%;
+  descent-override: 22%;
+}
+@font-face {
+  font-family: Atelier Mono;
+  src: local("Consolas"), local("Menlo"), local("Liberation Mono");
+}
+.atelier {
+  --canvas: oklch(0.962 0.008 78);
+  --surface: oklch(0.942 0.01 76);
+  --float: oklch(0.982 0.005 80);
+  --well: oklch(0.145 0.005 70);
+  --ink: #211f1c;
+  --graphite: #807e7c;
+  --deboss: #c6c4bf;
+  --red: oklch(0.58 0.21 28);
+  --line: #ccc9c1;
+  --light: #fcfaf5;
+  --serif: "Atelier Latin", "Atelier Song", serif;
+  --mono: "Atelier Mono", monospace;
+  --groove: inset 0 -1px var(--line), inset 0 -2px var(--light);
+  color-scheme: light;
+  color: var(--ink);
+  background: var(--canvas);
+  font: 15px var(--serif);
+}
+.atelier[data-theme="obsidian"],
+.atelier .plates {
+  --canvas: oklch(0.145 0.005 70);
+  --surface: oklch(0.185 0.006 70);
+  --float: oklch(0.22 0.006 70);
+  --ink: #f1efea;
+  --graphite: #b2b1ae;
+  --deboss: #686765;
+  --line: #393733;
+  --light: #24231f;
+  color-scheme: dark;
+}
+.atelier
+  :is(
+    small,
+    kbd,
+    code,
+    output,
+    dd,
+    .edges,
+    .diff,
+    .file,
+    .seal,
+    .reject,
+    .bookmark,
+    .endpoint,
+    .tools,
+    .strings,
+    .subtitle,
+    .proof dt
+  ) {
+  font-family: var(--mono), "Atelier Song", monospace;
+  font-variant-numeric: tabular-nums;
+}
+.paper-grain {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 9;
+  opacity: 0.01;
+}

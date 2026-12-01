@@ -1,0 +1,5 @@
+{
+  "vm_1": {"vm_id": "vm_1", "vm_name": "VM-1", "priority": 1, "node_label": "Node 1", "proxy_uri": ""},
+  "vm_2": {"vm_id": "vm_2", "vm_name": "VM-2", "priority": 2, "node_label": "Node 2", "proxy_uri": ""},
+  "vm_3": {"vm_id": "vm_3", "vm_name": "VM-3", "priority": 3, "node_label": "Node 3", "proxy_uri": ""}
+}

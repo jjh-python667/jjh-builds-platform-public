@@ -1,0 +1,48 @@
+* { box-sizing: border-box }
+:root { color-scheme: dark; font: 14px/1.55 Inter, "Segoe UI", sans-serif; color: #ebf0fc; background: #0e1320 }
+body { margin: 0; display: grid; grid-template-columns: 228px minmax(0, 1fr); min-height: 100vh }
+aside { display: flex; flex-direction: column; gap: 34px; padding: 27px 18px; background: #121927; border-right: 1px solid #273144 }
+.brand, .inline, header, .tools { display: flex; align-items: center; gap: 12px }
+.brand { padding-left: 9px; font-size: 18px }
+.brand small { display: block; color: #9aabc6; font-size: 12px; font-weight: 400 }
+.logo { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 10px; color: #d4e8ff; background: #263e68 }
+nav { display: grid; gap: 6px }
+button, input { font: inherit; border: 1px solid #384660; border-radius: 8px; padding: 8px 12px; color: inherit; background: #182438 }
+button { cursor: pointer }
+button:hover, button:focus-visible { background: #294470 }
+nav button { text-align: left; background: transparent; border-color: transparent; color: #aebbd0 }
+nav button[aria-current] { background: #223451; border-color: #39547d; color: #e3eeff }
+.environment { margin-top: auto; color: #9aabc6; padding: 9px; font-size: 12px }
+.environment span { display: inline-block; width: 7px; height: 7px; background: #62dcb4; border-radius: 50%; margin-right: 6px }
+main { padding: 30px clamp(20px, 4vw, 55px); max-width: 1450px; width: 100% }
+header { justify-content: space-between; align-items: end; border-bottom: 1px solid #273144; padding-bottom: 20px; flex-wrap: wrap }
+header label { display: block; font-size: 12px; color: #b3bfd3 }
+h1 { font-size: 33px; margin: 2px 0 0; line-height: 1.15; letter-spacing: -.7px }
+h2 { font-size: 18px; margin: 0 0 16px }
+h3 { font-size: 15px; margin: 0 0 8px }
+.project { color: #92b8ef; letter-spacing: .14em; font-size: 11px; margin: 0 }
+#notice { color: #abc1df; min-height: 44px; padding: 10px 0 }
+.metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(132px, 1fr)); gap: 12px; margin-bottom: 20px }
+.metric, .panel { padding: 17px 20px; background: #151e2f; border: 1px solid #2b3950; border-radius: 12px }
+.metric span { color: #a8bad4; font-size: 12px }
+.metric strong { display: block; font-size: 27px; margin-top: 3px }
+.panel { margin-bottom: 16px; overflow: auto }
+.tools { flex-wrap: wrap; margin: 0 0 15px }
+.primary { background: #294f87; border-color: #5279b3 }
+table { width: 100%; border-collapse: collapse; text-align: left }
+th, td { padding: 12px 10px; vertical-align: top; border-bottom: 1px solid #2b3950 }
+th { color: #a8bad4; font-weight: 500; font-size: 12px }
+tr:last-child td { border-bottom: 0 }
+pre { white-space: pre-wrap; overflow-wrap: anywhere; padding: 12px; background: #0f1726; border-radius: 8px; color: #cedffa }
+.badge { display: inline-block; color: #a8cbff; background: #253b5a; border-radius: 6px; padding: 2px 8px; white-space: nowrap }
+.badge.succeeded, .badge.online { background: #1d413e; color: #9eecd6 }
+.badge.failed, .badge.timed_out, .badge.changes_requested { background: #492f3b; color: #ffb8c3 }
+.muted { color: #9aabc6 }
+.output { min-width: 228px }
+@media (max-width: 760px) {
+  body { display: block }
+  aside { gap: 12px; border-right: 0; padding: 16px }
+  nav { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+  main { padding: 20px 14px }
+  .environment { display: none }
+}

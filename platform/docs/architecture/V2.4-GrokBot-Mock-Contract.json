@@ -1,0 +1,2194 @@
+{
+  "components": {
+    "schemas": {
+      "ApprovalDecision": {
+        "additionalProperties": false,
+        "properties": {
+          "approved": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "approved"
+        ],
+        "type": "object"
+      },
+      "AuditList": {
+        "additionalProperties": false,
+        "properties": {
+          "entries": {
+            "items": {
+              "additionalProperties": true,
+              "properties": {},
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "entries"
+        ],
+        "type": "object"
+      },
+      "Error": {
+        "additionalProperties": false,
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "status": {
+            "maximum": 599,
+            "minimum": 100,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "status",
+          "code"
+        ],
+        "type": "object"
+      },
+      "ExecutionAssignment": {
+        "additionalProperties": false,
+        "properties": {
+          "assignment": {
+            "additionalProperties": true,
+            "nullable": true,
+            "properties": {},
+            "type": "object"
+          }
+        },
+        "required": [
+          "assignment"
+        ],
+        "type": "object"
+      },
+      "ExecutionClaim": {
+        "additionalProperties": false,
+        "properties": {
+          "project_id": {
+            "enum": [
+              "demo",
+              "demo-grok"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [],
+        "type": "object"
+      },
+      "ExecutionOutcome": {
+        "additionalProperties": false,
+        "properties": {
+          "error": {
+            "maxLength": 80,
+            "nullable": true,
+            "type": "string"
+          },
+          "output": {
+            "additionalProperties": true,
+            "properties": {},
+            "type": "object"
+          },
+          "succeeded": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "output",
+          "succeeded"
+        ],
+        "type": "object"
+      },
+      "NotificationList": {
+        "additionalProperties": false,
+        "properties": {
+          "notifications": {
+            "items": {
+              "$ref": "#/components/schemas/NotificationView"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "notifications"
+        ],
+        "type": "object"
+      },
+      "NotificationSend": {
+        "additionalProperties": false,
+        "properties": {
+          "event_id": {
+            "pattern": "^[A-Za-z0-9_.:-]{1,128}$",
+            "type": "string"
+          },
+          "kind": {
+            "enum": [
+              "failure",
+              "handoff",
+              "result",
+              "status"
+            ],
+            "type": "string"
+          },
+          "message": {
+            "maxLength": 200,
+            "minLength": 1,
+            "type": "string"
+          },
+          "task_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "task_id",
+          "kind",
+          "message",
+          "event_id"
+        ],
+        "type": "object"
+      },
+      "NotificationView": {
+        "additionalProperties": false,
+        "properties": {
+          "acked_at": {
+            "nullable": true,
+            "type": "number"
+          },
+          "created_at": {
+            "type": "number"
+          },
+          "kind": {
+            "enum": [
+              "status",
+              "handoff",
+              "result",
+              "failure"
+            ],
+            "type": "string"
+          },
+          "notification_id": {
+            "pattern": "^ntf_[0-9a-f]{16}$",
+            "type": "string"
+          },
+          "payload": {
+            "additionalProperties": true,
+            "properties": {},
+            "type": "object"
+          },
+          "project_id": {
+            "enum": [
+              "demo",
+              "demo-grok"
+            ],
+            "type": "string"
+          },
+          "state": {
+            "enum": [
+              "pending",
+              "acked"
+            ],
+            "type": "string"
+          },
+          "task_id": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "ReviewDecision": {
+        "additionalProperties": false,
+        "properties": {
+          "accepted": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "accepted"
+        ],
+        "type": "object"
+      },
+      "SchedulerReceipt": {
+        "additionalProperties": false,
+        "properties": {
+          "processed": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "tasks": {
+            "items": {
+              "$ref": "#/components/schemas/TaskView"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "processed",
+          "tasks"
+        ],
+        "type": "object"
+      },
+      "SubmitRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "channel": {
+            "enum": [
+              "qq",
+              "bilibili"
+            ],
+            "type": "string"
+          },
+          "channel_user_id": {
+            "pattern": "^[A-Za-z0-9_.:-]{1,64}$",
+            "type": "string"
+          },
+          "event_id": {
+            "pattern": "^[A-Za-z0-9_.:-]{1,128}$",
+            "type": "string"
+          },
+          "occurred_at": {
+            "description": "Unix time in seconds",
+            "type": "number"
+          },
+          "task": {
+            "$ref": "#/components/schemas/TaskInput"
+          }
+        },
+        "required": [
+          "channel",
+          "channel_user_id",
+          "event_id",
+          "occurred_at",
+          "task"
+        ],
+        "type": "object"
+      },
+      "SubmitResult": {
+        "additionalProperties": false,
+        "properties": {
+          "replay": {
+            "type": "boolean"
+          },
+          "task": {
+            "$ref": "#/components/schemas/TaskView"
+          }
+        },
+        "required": [
+          "task",
+          "replay"
+        ],
+        "type": "object"
+      },
+      "TaskInput": {
+        "additionalProperties": false,
+        "properties": {
+          "approval_required": {
+            "type": "boolean"
+          },
+          "intent": {
+            "maxLength": 200,
+            "minLength": 1,
+            "type": "string"
+          },
+          "priority": {
+            "enum": [
+              "low",
+              "normal",
+              "high"
+            ],
+            "type": "string"
+          },
+          "project_id": {
+            "enum": [
+              "demo",
+              "demo-grok"
+            ],
+            "type": "string"
+          },
+          "task_type": {
+            "enum": [
+              "python.build",
+              "python.review"
+            ],
+            "type": "string"
+          },
+          "title": {
+            "maxLength": 120,
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "title",
+          "intent",
+          "task_type",
+          "project_id",
+          "priority",
+          "approval_required"
+        ],
+        "type": "object"
+      },
+      "TaskList": {
+        "additionalProperties": false,
+        "properties": {
+          "tasks": {
+            "items": {
+              "$ref": "#/components/schemas/TaskView"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "tasks"
+        ],
+        "type": "object"
+      },
+      "TaskResult": {
+        "additionalProperties": false,
+        "properties": {
+          "result": {
+            "additionalProperties": false,
+            "properties": {
+              "accepted_at": {
+                "type": "number"
+              },
+              "artifacts": {
+                "items": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "digest": {
+                      "type": "string"
+                    },
+                    "kind": {
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                },
+                "type": "array"
+              },
+              "executed_by": {
+                "type": "string"
+              },
+              "reviewed_by": {
+                "type": "string"
+              },
+              "simulated": {
+                "type": "boolean"
+              },
+              "summary": {
+                "type": "string"
+              },
+              "usage": {
+                "additionalProperties": false,
+                "properties": {
+                  "cost_micros": {
+                    "minimum": 0,
+                    "type": "integer"
+                  },
+                  "input_tokens": {
+                    "minimum": 0,
+                    "type": "integer"
+                  },
+                  "output_tokens": {
+                    "minimum": 0,
+                    "type": "integer"
+                  }
+                },
+                "type": "object"
+              }
+            },
+            "type": "object"
+          },
+          "state": {
+            "enum": [
+              "succeeded"
+            ],
+            "type": "string"
+          },
+          "task_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "task_id",
+          "state",
+          "result"
+        ],
+        "type": "object"
+      },
+      "TaskView": {
+        "additionalProperties": false,
+        "properties": {
+          "approval_required": {
+            "type": "boolean"
+          },
+          "approval_state": {
+            "enum": [
+              "not_required",
+              "pending",
+              "approved",
+              "rejected"
+            ],
+            "type": "string"
+          },
+          "attempts": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "cancel_requested": {
+            "type": "boolean"
+          },
+          "channel": {
+            "enum": [
+              "qq",
+              "bilibili",
+              "workflow"
+            ],
+            "type": "string"
+          },
+          "created_at": {
+            "type": "number"
+          },
+          "error": {
+            "nullable": true,
+            "type": "string"
+          },
+          "executor": {
+            "nullable": true,
+            "type": "string"
+          },
+          "priority": {
+            "enum": [
+              "low",
+              "normal",
+              "high"
+            ],
+            "type": "string"
+          },
+          "project_id": {
+            "enum": [
+              "demo",
+              "demo-grok"
+            ],
+            "type": "string"
+          },
+          "result_available": {
+            "type": "boolean"
+          },
+          "state": {
+            "enum": [
+              "awaiting_approval",
+              "queued",
+              "running",
+              "awaiting_review",
+              "succeeded",
+              "failed",
+              "cancelled"
+            ],
+            "type": "string"
+          },
+          "submitted_by": {
+            "type": "string"
+          },
+          "task_id": {
+            "pattern": "^tsk_[0-9a-f]{16}$",
+            "type": "string"
+          },
+          "task_type": {
+            "enum": [
+              "python.build",
+              "python.review"
+            ],
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "updated_at": {
+            "type": "number"
+          }
+        },
+        "type": "object"
+      },
+      "WorkflowTrigger": {
+        "additionalProperties": false,
+        "properties": {
+          "idempotency_key": {
+            "maxLength": 128,
+            "minLength": 8,
+            "type": "string"
+          }
+        },
+        "required": [],
+        "type": "object"
+      }
+    },
+    "securitySchemes": {
+      "mockServiceCredential": {
+        "description": "Synthetic mock credential resolved server-side to a subject; client-asserted roles are ignored.",
+        "in": "header",
+        "name": "Authorization",
+        "type": "apiKey"
+      }
+    }
+  },
+  "info": {
+    "description": "Synthetic OpenAPI 3 contract for the V2.4 GrokBot mock. No network, no real Grok API, no QQ/Bilibili delivery, no production configuration. Service credentials are synthetic and resolved server-side; unknown or unauthorized resources return 404 to prevent enumeration.",
+    "title": "JJH Builds V2.4 Unified Task Gateway (GrokBot Mock)",
+    "version": "2.4.0-mock",
+    "x-synthetic": true
+  },
+  "openapi": "3.0.3",
+  "paths": {
+    "/v2.4/gateway/audit": {
+      "get": {
+        "operationId": "readAudit",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuditList"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Missing or invalid mock service credential"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Scope, principal kind or project grant denied"
+          }
+        },
+        "security": [
+          {
+            "mockServiceCredential": []
+          }
+        ],
+        "summary": "Read the append-only gateway audit trail",
+        "tags": [
+          "admin"
+        ],
+        "x-allowed-kinds": [],
+        "x-audience": "admin",
+        "x-required-scopes": [
+          "admin"
+        ],
+        "x-response-schema": "AuditList"
+      }
+    },
+    "/v2.4/gateway/notifications": {
+      "get": {
+        "operationId": "receiveNotifications",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NotificationList"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Missing or invalid mock service credential"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Scope, principal kind or project grant denied"
+          }
+        },
+        "security": [
+          {
+            "mockServiceCredential": []
+          }
+        ],
+        "summary": "Receive pending notifications addressed to the caller",
+        "tags": [
+          "adapter"
+        ],
+        "x-allowed-kinds": [
+          "service"
+        ],
+        "x-audience": "adapter",
+        "x-required-scopes": [
+          "notification.receive"
+        ],
+        "x-response-schema": "NotificationList"
+      },
+      "post": {
+        "operationId": "sendNotification",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/NotificationSend"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NotificationView"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Invalid request"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Missing or invalid mock service credential"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Scope, principal kind or project grant denied"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Resource unknown or not visible to this subject"
+          }
+        },
+        "security": [
+          {
+            "mockServiceCredential": []
+          }
+        ],
+        "summary": "Send a mock notification for an authorized task",
+        "tags": [
+          "adapter"
+        ],
+        "x-allowed-kinds": [
+          "service"
+        ],
+        "x-audience": "adapter",
+        "x-required-scopes": [
+          "notification.send"
+        ],
+        "x-response-schema": "NotificationView"
+      }
+    },
+    "/v2.4/gateway/notifications/{notification_id}/ack": {
+      "post": {
+        "operationId": "ackNotification",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "notification_id",
+            "required": true,
+            "schema": {
+              "pattern": "^ntf_[0-9a-f]{16}$",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NotificationView"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Missing or invalid mock service credential"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Scope, principal kind or project grant denied"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Resource unknown or not visible to this subject"
+          }
+        },
+        "security": [
+          {
+            "mockServiceCredential": []
+          }
+        ],
+        "summary": "Acknowledge a delivered handoff/result notification",
+        "tags": [
+          "adapter"
+        ],
+        "x-allowed-kinds": [
+          "service"
+        ],
+        "x-audience": "adapter",
+        "x-required-scopes": [
+          "notification.ack"
+        ],
+        "x-response-schema": "NotificationView"
+      }
+    },
+    "/v2.4/gateway/tasks": {
+      "get": {
+        "operationId": "listTasks",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TaskList"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Missing or invalid mock service credential"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Scope, principal kind or project grant denied"
+          }
+        },
+        "security": [
+          {
+            "mockServiceCredential": []
+          }
+        ],
+        "summary": "List tasks the caller is authorized to see",
+        "tags": [
+          "adapter"
+        ],
+        "x-allowed-kinds": [
+          "service",
+          "user"
+        ],
+        "x-audience": "adapter",
+        "x-required-scopes": [
+          "task.read"
+        ],
+        "x-response-schema": "TaskList"
+      },
+      "post": {
+        "operationId": "submitTask",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SubmitRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SubmitResult"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SubmitResult"
+                }
+              }
+            },
+            "description": "Created"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Invalid request"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Missing or invalid mock service credential"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Scope, principal kind or project grant denied"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Resource unknown or not visible to this subject"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "State or idempotency conflict"
+          }
+        },
+        "security": [
+          {
+            "mockServiceCredential": []
+          }
+        ],
+        "summary": "Submit a structured task received from QQ/Bilibili",
+        "tags": [
+          "adapter"
+        ],
+        "x-allowed-kinds": [
+          "service"
+        ],
+        "x-audience": "adapter",
+        "x-required-scopes": [
+          "task.submit"
+        ],
+        "x-response-schema": "SubmitResult"
+      }
+    },
+    "/v2.4/gateway/tasks/{task_id}/approval": {
+      "post": {
+        "operationId": "decideApproval",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "task_id",
+            "required": true,
+            "schema": {
+              "pattern": "^tsk_[0-9a-f]{16}$",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ApprovalDecision"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TaskView"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Missing or invalid mock service credential"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Scope, principal kind or project grant denied"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Resource unknown or not visible to this subject"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "State or idempotency conflict"
+          }
+        },
+        "security": [
+          {
+            "mockServiceCredential": []
+          }
+        ],
+        "summary": "Approve or reject a task awaiting human/reviewer approval",
+        "tags": [
+          "reviewer"
+        ],
+        "x-allowed-kinds": [
+          "reviewer"
+        ],
+        "x-audience": "reviewer",
+        "x-required-scopes": [
+          "approval.decide"
+        ],
+        "x-response-schema": "TaskView"
+      }
+    },
+    "/v2.4/gateway/tasks/{task_id}/cancel": {
+      "post": {
+        "operationId": "cancelTask",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "task_id",
+            "required": true,
+            "schema": {
+              "pattern": "^tsk_[0-9a-f]{16}$",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TaskView"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Missing or invalid mock service credential"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Scope, principal kind or project grant denied"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Resource unknown or not visible to this subject"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "State or idempotency conflict"
+          }
+        },
+        "security": [
+          {
+            "mockServiceCredential": []
+          }
+        ],
+        "summary": "Cancel an authorized non-terminal task",
+        "tags": [
+          "adapter"
+        ],
+        "x-allowed-kinds": [
+          "service",
+          "user"
+        ],
+        "x-audience": "adapter",
+        "x-required-scopes": [
+          "task.cancel"
+        ],
+        "x-response-schema": "TaskView"
+      }
+    },
+    "/v2.4/gateway/tasks/{task_id}/result": {
+      "get": {
+        "operationId": "getTaskResult",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "task_id",
+            "required": true,
+            "schema": {
+              "pattern": "^tsk_[0-9a-f]{16}$",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TaskResult"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Missing or invalid mock service credential"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Scope, principal kind or project grant denied"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Resource unknown or not visible to this subject"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "State or idempotency conflict"
+          }
+        },
+        "security": [
+          {
+            "mockServiceCredential": []
+          }
+        ],
+        "summary": "Return the final result of one authorized succeeded task",
+        "tags": [
+          "adapter"
+        ],
+        "x-allowed-kinds": [
+          "service",
+          "user",
+          "agent",
+          "reviewer"
+        ],
+        "x-audience": "adapter",
+        "x-required-scopes": [
+          "task.read"
+        ],
+        "x-response-schema": "TaskResult"
+      }
+    },
+    "/v2.4/gateway/tasks/{task_id}/review": {
+      "post": {
+        "operationId": "acceptReview",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "task_id",
+            "required": true,
+            "schema": {
+              "pattern": "^tsk_[0-9a-f]{16}$",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReviewDecision"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TaskView"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Missing or invalid mock service credential"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Scope, principal kind or project grant denied"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Resource unknown or not visible to this subject"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "State or idempotency conflict"
+          }
+        },
+        "security": [
+          {
+            "mockServiceCredential": []
+          }
+        ],
+        "summary": "Independently accept or reject an executed task",
+        "tags": [
+          "reviewer"
+        ],
+        "x-allowed-kinds": [
+          "reviewer"
+        ],
+        "x-audience": "reviewer",
+        "x-required-scopes": [
+          "review.accept"
+        ],
+        "x-response-schema": "TaskView"
+      }
+    },
+    "/v2.4/gateway/tasks/{task_id}/status": {
+      "get": {
+        "operationId": "getTaskStatus",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "task_id",
+            "required": true,
+            "schema": {
+              "pattern": "^tsk_[0-9a-f]{16}$",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TaskView"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Missing or invalid mock service credential"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Scope, principal kind or project grant denied"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Resource unknown or not visible to this subject"
+          }
+        },
+        "security": [
+          {
+            "mockServiceCredential": []
+          }
+        ],
+        "summary": "Query execution status of one authorized task",
+        "tags": [
+          "adapter"
+        ],
+        "x-allowed-kinds": [
+          "service",
+          "user",
+          "agent",
+          "reviewer"
+        ],
+        "x-audience": "adapter",
+        "x-required-scopes": [
+          "task.read"
+        ],
+        "x-response-schema": "TaskView"
+      }
+    },
+    "/v2.4/gateway/workflows/{workflow_id}/trigger": {
+      "post": {
+        "operationId": "triggerWorkflow",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "workflow_id",
+            "required": true,
+            "schema": {
+              "pattern": "^wf_[a-z0-9_]{3,40}$",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/WorkflowTrigger"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SubmitResult"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Missing or invalid mock service credential"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Scope, principal kind or project grant denied"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Resource unknown or not visible to this subject"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "State or idempotency conflict"
+          }
+        },
+        "security": [
+          {
+            "mockServiceCredential": []
+          }
+        ],
+        "summary": "Trigger an approved workflow definition",
+        "tags": [
+          "adapter"
+        ],
+        "x-allowed-kinds": [
+          "service"
+        ],
+        "x-audience": "adapter",
+        "x-required-scopes": [
+          "workflow.trigger"
+        ],
+        "x-response-schema": "SubmitResult"
+      }
+    },
+    "/v2.4/internal/executions/claim": {
+      "post": {
+        "operationId": "claimExecution",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ExecutionClaim"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExecutionAssignment"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Missing or invalid mock service credential"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Scope, principal kind or project grant denied"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Resource unknown or not visible to this subject"
+          }
+        },
+        "security": [
+          {
+            "mockServiceCredential": []
+          }
+        ],
+        "summary": "Claim the next queued task for an executor (internal plane)",
+        "tags": [
+          "internal"
+        ],
+        "x-allowed-kinds": [
+          "agent"
+        ],
+        "x-audience": "internal",
+        "x-internal": true,
+        "x-required-scopes": [
+          "task.execute"
+        ],
+        "x-response-schema": "ExecutionAssignment"
+      }
+    },
+    "/v2.4/internal/executions/{execution_id}/finish": {
+      "post": {
+        "operationId": "finishExecution",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "execution_id",
+            "required": true,
+            "schema": {
+              "pattern": "^exe_[0-9a-f]{16}$",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ExecutionOutcome"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TaskView"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Missing or invalid mock service credential"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Scope, principal kind or project grant denied"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Resource unknown or not visible to this subject"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "State or idempotency conflict"
+          },
+          "410": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Lease expired / stale execution"
+          }
+        },
+        "security": [
+          {
+            "mockServiceCredential": []
+          }
+        ],
+        "summary": "Finish a leased execution (internal plane)",
+        "tags": [
+          "internal"
+        ],
+        "x-allowed-kinds": [
+          "agent"
+        ],
+        "x-audience": "internal",
+        "x-internal": true,
+        "x-required-scopes": [
+          "task.result.write"
+        ],
+        "x-response-schema": "TaskView"
+      }
+    },
+    "/v2.4/internal/notifications": {
+      "get": {
+        "operationId": "inspectNotificationOutbox",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NotificationList"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Missing or invalid mock service credential"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Scope, principal kind or project grant denied"
+          }
+        },
+        "security": [
+          {
+            "mockServiceCredential": []
+          }
+        ],
+        "summary": "Inspect the raw mock notification outbox (admin/internal test read)",
+        "tags": [
+          "admin"
+        ],
+        "x-allowed-kinds": [],
+        "x-audience": "admin",
+        "x-internal": true,
+        "x-required-scopes": [
+          "admin"
+        ],
+        "x-response-schema": "NotificationList"
+      }
+    },
+    "/v2.4/internal/scheduler/run": {
+      "post": {
+        "operationId": "runPending",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SchedulerReceipt"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Missing or invalid mock service credential"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Scope, principal kind or project grant denied"
+          }
+        },
+        "security": [
+          {
+            "mockServiceCredential": []
+          }
+        ],
+        "summary": "Run the mock scheduler once over queued tasks (internal plane)",
+        "tags": [
+          "internal"
+        ],
+        "x-allowed-kinds": [
+          "agent"
+        ],
+        "x-audience": "internal",
+        "x-internal": true,
+        "x-required-scopes": [
+          "scheduler.run"
+        ],
+        "x-response-schema": "SchedulerReceipt"
+      }
+    }
+  },
+  "servers": [
+    {
+      "description": "In-process mock contract; no listener is started",
+      "url": "http://127.0.0.1:0/mock"
+    }
+  ],
+  "tags": [
+    {
+      "description": "GrokBot adapter-facing gateway operations",
+      "name": "adapter"
+    },
+    {
+      "description": "Independent reviewer operations",
+      "name": "reviewer"
+    },
+    {
+      "description": "Deny-by-default administrative operations",
+      "name": "admin"
+    },
+    {
+      "description": "Internal execution plane; never adapter-facing",
+      "name": "internal"
+    }
+  ],
+  "x-blocked": [
+    "T2 Harness production authorization is not approved",
+    "real Grok API credentials are not provisioned",
+    "real QQ/Bilibili channel binding is not authorized",
+    "V2.3 Orchestrator / database binding is out of scope for this mock"
+  ],
+  "x-default-deny": true,
+  "x-guardrails": {
+    "forbidden_grokbot_scopes": [
+      "admin",
+      "task.execute",
+      "task.result.write",
+      "approval.decide",
+      "review.accept",
+      "scheduler.run"
+    ],
+    "gateway_only": true,
+    "grokbot_default_scopes": [
+      "notification.ack",
+      "notification.receive",
+      "notification.send",
+      "task.read",
+      "task.submit",
+      "workflow.trigger"
+    ],
+    "no_filesystem_operation": true,
+    "no_network": true,
+    "no_shell_operation": true,
+    "notification_payload_whitelist": [
+      "error_code",
+      "kind",
+      "message",
+      "project_id",
+      "result_ref",
+      "state",
+      "task_id"
+    ]
+  },
+  "x-known-scopes": [
+    "admin",
+    "approval.decide",
+    "notification.ack",
+    "notification.receive",
+    "notification.send",
+    "review.accept",
+    "scheduler.run",
+    "task.cancel",
+    "task.execute",
+    "task.read",
+    "task.result.write",
+    "task.submit",
+    "workflow.trigger"
+  ],
+  "x-mock-only": true,
+  "x-network": "none",
+  "x-operation-matrix": {
+    "acceptReview": {
+      "allowed_kinds": [
+        "reviewer"
+      ],
+      "audience": "reviewer",
+      "internal": false,
+      "method": "POST",
+      "path": "/v2.4/gateway/tasks/{task_id}/review",
+      "required_scopes": [
+        "review.accept"
+      ]
+    },
+    "ackNotification": {
+      "allowed_kinds": [
+        "service"
+      ],
+      "audience": "adapter",
+      "internal": false,
+      "method": "POST",
+      "path": "/v2.4/gateway/notifications/{notification_id}/ack",
+      "required_scopes": [
+        "notification.ack"
+      ]
+    },
+    "cancelTask": {
+      "allowed_kinds": [
+        "service",
+        "user"
+      ],
+      "audience": "adapter",
+      "internal": false,
+      "method": "POST",
+      "path": "/v2.4/gateway/tasks/{task_id}/cancel",
+      "required_scopes": [
+        "task.cancel"
+      ]
+    },
+    "claimExecution": {
+      "allowed_kinds": [
+        "agent"
+      ],
+      "audience": "internal",
+      "internal": true,
+      "method": "POST",
+      "path": "/v2.4/internal/executions/claim",
+      "required_scopes": [
+        "task.execute"
+      ]
+    },
+    "decideApproval": {
+      "allowed_kinds": [
+        "reviewer"
+      ],
+      "audience": "reviewer",
+      "internal": false,
+      "method": "POST",
+      "path": "/v2.4/gateway/tasks/{task_id}/approval",
+      "required_scopes": [
+        "approval.decide"
+      ]
+    },
+    "finishExecution": {
+      "allowed_kinds": [
+        "agent"
+      ],
+      "audience": "internal",
+      "internal": true,
+      "method": "POST",
+      "path": "/v2.4/internal/executions/{execution_id}/finish",
+      "required_scopes": [
+        "task.result.write"
+      ]
+    },
+    "getTaskResult": {
+      "allowed_kinds": [
+        "service",
+        "user",
+        "agent",
+        "reviewer"
+      ],
+      "audience": "adapter",
+      "internal": false,
+      "method": "GET",
+      "path": "/v2.4/gateway/tasks/{task_id}/result",
+      "required_scopes": [
+        "task.read"
+      ]
+    },
+    "getTaskStatus": {
+      "allowed_kinds": [
+        "service",
+        "user",
+        "agent",
+        "reviewer"
+      ],
+      "audience": "adapter",
+      "internal": false,
+      "method": "GET",
+      "path": "/v2.4/gateway/tasks/{task_id}/status",
+      "required_scopes": [
+        "task.read"
+      ]
+    },
+    "inspectNotificationOutbox": {
+      "allowed_kinds": [],
+      "audience": "admin",
+      "internal": true,
+      "method": "GET",
+      "path": "/v2.4/internal/notifications",
+      "required_scopes": [
+        "admin"
+      ]
+    },
+    "listTasks": {
+      "allowed_kinds": [
+        "service",
+        "user"
+      ],
+      "audience": "adapter",
+      "internal": false,
+      "method": "GET",
+      "path": "/v2.4/gateway/tasks",
+      "required_scopes": [
+        "task.read"
+      ]
+    },
+    "readAudit": {
+      "allowed_kinds": [],
+      "audience": "admin",
+      "internal": false,
+      "method": "GET",
+      "path": "/v2.4/gateway/audit",
+      "required_scopes": [
+        "admin"
+      ]
+    },
+    "receiveNotifications": {
+      "allowed_kinds": [
+        "service"
+      ],
+      "audience": "adapter",
+      "internal": false,
+      "method": "GET",
+      "path": "/v2.4/gateway/notifications",
+      "required_scopes": [
+        "notification.receive"
+      ]
+    },
+    "runPending": {
+      "allowed_kinds": [
+        "agent"
+      ],
+      "audience": "internal",
+      "internal": true,
+      "method": "POST",
+      "path": "/v2.4/internal/scheduler/run",
+      "required_scopes": [
+        "scheduler.run"
+      ]
+    },
+    "sendNotification": {
+      "allowed_kinds": [
+        "service"
+      ],
+      "audience": "adapter",
+      "internal": false,
+      "method": "POST",
+      "path": "/v2.4/gateway/notifications",
+      "required_scopes": [
+        "notification.send"
+      ]
+    },
+    "submitTask": {
+      "allowed_kinds": [
+        "service"
+      ],
+      "audience": "adapter",
+      "internal": false,
+      "method": "POST",
+      "path": "/v2.4/gateway/tasks",
+      "required_scopes": [
+        "task.submit"
+      ]
+    },
+    "triggerWorkflow": {
+      "allowed_kinds": [
+        "service"
+      ],
+      "audience": "adapter",
+      "internal": false,
+      "method": "POST",
+      "path": "/v2.4/gateway/workflows/{workflow_id}/trigger",
+      "required_scopes": [
+        "workflow.trigger"
+      ]
+    }
+  },
+  "x-permission-matrix": {
+    "agent:codex": {
+      "capabilities": [
+        "python.build"
+      ],
+      "channel_bindings": [],
+      "enabled": true,
+      "kind": "agent",
+      "projects": [
+        "demo"
+      ],
+      "scopes": [
+        "task.execute",
+        "task.read",
+        "task.result.write"
+      ]
+    },
+    "agent:deepseek": {
+      "capabilities": [
+        "python.build"
+      ],
+      "channel_bindings": [],
+      "enabled": true,
+      "kind": "agent",
+      "projects": [
+        "demo-grok"
+      ],
+      "scopes": [
+        "task.execute",
+        "task.read",
+        "task.result.write"
+      ]
+    },
+    "agent:mockagent": {
+      "capabilities": [
+        "python.build",
+        "python.review"
+      ],
+      "channel_bindings": [],
+      "enabled": true,
+      "kind": "agent",
+      "projects": [
+        "demo",
+        "demo-grok"
+      ],
+      "scopes": [
+        "scheduler.run",
+        "task.execute",
+        "task.read",
+        "task.result.write"
+      ]
+    },
+    "reviewer:chatgpt": {
+      "capabilities": [
+        "python.review"
+      ],
+      "channel_bindings": [],
+      "enabled": true,
+      "kind": "reviewer",
+      "projects": [
+        "demo",
+        "demo-grok"
+      ],
+      "scopes": [
+        "approval.decide",
+        "review.accept",
+        "task.read"
+      ]
+    },
+    "service:grokbot": {
+      "capabilities": [],
+      "channel_bindings": [],
+      "enabled": true,
+      "kind": "service",
+      "projects": [
+        "demo",
+        "demo-grok"
+      ],
+      "scopes": [
+        "notification.ack",
+        "notification.receive",
+        "notification.send",
+        "task.read",
+        "task.submit",
+        "workflow.trigger"
+      ]
+    },
+    "user:alice": {
+      "capabilities": [],
+      "channel_bindings": [
+        {
+          "channel": "qq",
+          "external_ref": "ref_e443169117a1"
+        }
+      ],
+      "enabled": true,
+      "kind": "user",
+      "projects": [
+        "demo"
+      ],
+      "scopes": [
+        "task.cancel",
+        "task.read"
+      ]
+    },
+    "user:bob": {
+      "capabilities": [],
+      "channel_bindings": [
+        {
+          "channel": "bilibili",
+          "external_ref": "ref_c1b77beedc64"
+        }
+      ],
+      "enabled": true,
+      "kind": "user",
+      "projects": [
+        "demo-grok"
+      ],
+      "scopes": [
+        "task.cancel",
+        "task.read"
+      ]
+    }
+  },
+  "x-route-digest": "4506fe98a2a23b6a5845b43a1cefc91a5b339ec3a3a20bf2d69741e739e6442e",
+  "x-synthetic": true
+}

@@ -1,0 +1,47 @@
+{
+  "service": {
+    "bind_host": "127.0.0.1",
+    "port": 18767,
+    "enable_v40": true,
+    "auto_refresh_default": false,
+    "manual_backend_check_only": true,
+    "external_bridge_polling": false
+  },
+  "d_drive_runtime": {
+    "enforce_d_drive": true,
+    "disallow_reparse_junctions": true,
+    "runtime_root": "${WORKSPACE_ROOT}\\2026-11-18\\new-chat-7\\work\\jjh-runtime-d",
+    "state_dir": "${WORKSPACE_ROOT}\\2026-11-18\\new-chat-7\\work\\jjh-runtime-d\\state",
+    "sandbox_base": "${WORKSPACE_ROOT}\\2026-11-18\\new-chat-7\\work\\jjh-runtime-d\\sandboxes",
+    "temp_dir": "${WORKSPACE_ROOT}\\2026-11-18\\new-chat-7\\work\\jjh-runtime-d\\temp",
+    "logs_dir": "${WORKSPACE_ROOT}\\2026-11-18\\new-chat-7\\work\\jjh-runtime-d\\logs",
+    "screenshots_dir": "${WORKSPACE_ROOT}\\2026-11-18\\new-chat-7\\work\\jjh-runtime-d\\screenshots",
+    "downloads_dir": "${WORKSPACE_ROOT}\\2026-11-18\\new-chat-7\\work\\jjh-runtime-d\\downloads",
+    "artifacts_dir": "${WORKSPACE_ROOT}\\2026-11-18\\new-chat-7\\work\\jjh-runtime-d\\deliverables",
+    "delivery_dir": "${WORKSPACE_ROOT}\\2026-11-18\\new-chat-7\\work\\jjh-runtime-d\\deliverables",
+    "browser_user_data_root": "${WORKSPACE_ROOT}\\2026-11-18\\new-chat-7\\work\\jjh-runtime-d\\browser_userdata",
+    "edge_cache_root": "${WORKSPACE_ROOT}\\2026-11-18\\new-chat-7\\work\\jjh-runtime-d\\cache\\edge",
+    "cage_config_root": "${WORKSPACE_ROOT}\\2026-11-18\\new-chat-7\\work\\jjh-runtime-d\\cage_config"
+  },
+  "caches_redirected_to_d": {
+    "PIP_CACHE_DIR": "${WORKSPACE_ROOT}\\2026-11-18\\new-chat-7\\work\\jjh-runtime-d\\cache\\pip",
+    "npm_config_cache": "${WORKSPACE_ROOT}\\2026-11-18\\new-chat-7\\work\\jjh-runtime-d\\cache\\npm",
+    "PYTHONPYCACHEPREFIX": "${WORKSPACE_ROOT}\\2026-11-18\\new-chat-7\\work\\jjh-runtime-d\\cache\\pycache"
+  },
+  "read_only_c_drive_references": [
+    "${PROGRAM_FILES_X86}\\Microsoft\\Edge\\Application\\msedge.exe",
+    "${USER_PROFILE}\\.grokbot\\codex-grok-bridge (read-only status/protocol inspect only; tests run in D: sandbox)",
+    "${USER_PROFILE}\\.dsh\\sessions (read-only archive detection)"
+  ],
+  "backends": {
+    "antigravity_manual_handoff": "real_manual_handoff (enabled)",
+    "codex_reviewer": "real_manual_handoff (enabled, separation of duties enforced)",
+    "jjh_browser_edge": "real_auto (D-drive isolated Edge desktop & headless)",
+    "jjh_browser_chrome": "blocked (chrome.exe not installed on host)",
+    "antigravity_cli": "blocked (OS workspace isolation unverified)",
+    "deepseek_harness": "blocked for auto-CLI (Electron GUI 0.2.1-rc.3; manual session handoff supported)",
+    "claude_cage": "blocked (cage.exe 0.1.7 MIT, Windows Home Hyper-V missing & local service/account blocked)",
+    "grokbot_bridge": "real_manual_handoff / real_client_unverified (真实 GrokBot 待验证)"
+  },
+  "launch_command": "py -3 -X utf8 -B tools/launch_d_platform.py --serve --port 18767"
+}

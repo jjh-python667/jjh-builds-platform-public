@@ -1,0 +1,43 @@
+{
+  "vm_id": "vm_1",
+  "paths": {
+    "incoming": "${GUEST_SHARE_X}/",
+    "outgoing": "${GUEST_SHARE_V}/",
+    "local": "${GUEST_PLATFORM_ROOT}/guest_state",
+    "tools": "${GUEST_SHARE}/VM-Tools",
+    "workspace": "${GUEST_SHARE_Z}/",
+    "lease_directory": "${GUEST_SHARE_W}/"
+  },
+  "client_exe": "${GUEST_PLATFORM_ROOT}/Apps/Antigravity/Antigravity.exe",
+  "required_apps": "${GUEST_PLATFORM_ROOT}/required_apps.json",
+  "guard_script": "${GUEST_PLATFORM_ROOT}/FleetGuest/m9-network-guard.ps1",
+  "guard_settings": "${GUEST_PLATFORM_ROOT}/fleet_guard.json",
+  "clash_controller_port": 9097,
+  "update_processes": ["REPLACE_WITH_CLIENT_UPDATER"],
+  "clash_secret_file": "${GUEST_PLATFORM_ROOT}/private/clash-controller.key",
+  "drive_mounts": {
+    "X:": "\\\\VBoxSvr\\fleet_in",
+    "V:": "\\\\VBoxSvr\\fleet_out",
+    "W:": "\\\\VBoxSvr\\fleet_lease",
+    "Y:": "\\\\VBoxSvr\\tools",
+    "Z:": "\\\\VBoxSvr\\workspace"
+  },
+  "profiles": {
+    "Antigravity": "${GUEST_PLATFORM_ROOT}/Profiles/Antigravity",
+    "Browser": "${GUEST_PLATFORM_ROOT}/Profiles/Fingerprint"
+  },
+  "windows_timezones": {
+    "America/Los_Angeles": "Pacific Standard Time"
+  },
+  "nodes": {
+    "Node 1": {"expected_network": "203.0.113.0/24", "probe_url": "https://probe.example.invalid/ip"}
+  },
+  "ui": {
+    "window_title": "^Antigravity(?: .*)?$",
+    "authenticated_id": "REPLACE_WITH_AUTHENTICATED_CONTROL_ID",
+    "prompt_id": "REPLACE_WITH_PROMPT_CONTROL_ID",
+    "send_id": "REPLACE_WITH_SEND_CONTROL_ID",
+    "response_id": "REPLACE_WITH_RESPONSE_CONTROL_ID",
+    "challenge_text": ["2FA", "Captcha", "Verify it's you", "Sign in", "Account suspended", "403", "429"]
+  }
+}

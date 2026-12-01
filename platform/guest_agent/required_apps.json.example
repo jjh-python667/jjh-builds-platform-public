@@ -1,0 +1,6 @@
+[
+  {"name": "Clash Verge Rev", "executable": "${GUEST_PLATFORM_ROOT}/Apps/Clash/clash-verge.exe", "min_version": "2.0", "installer": "clash-verge-setup.exe", "silent_args": ["/S"], "sha256": ""},
+  {"name": "Antigravity", "executable": "${GUEST_PLATFORM_ROOT}/Apps/Antigravity/Antigravity.exe", "min_version": "1.0", "installer": "antigravity-setup.exe", "silent_args": ["/S"], "sha256": ""},
+  {"name": "Fingerprint Browser", "executable": "${GUEST_PLATFORM_ROOT}/Apps/Fingerprint/Fingerprint.exe", "min_version": "1.0", "installer": "fingerprint-setup.exe", "silent_args": ["/S"], "sha256": ""},
+  {"name": "Runtime", "executable": "${WINDIR}\System32/vcruntime140.dll", "min_version": "14.0", "installer": "VC_redist.x64.exe", "silent_args": ["/install", "/quiet", "/norestart"], "sha256": ""}
+]

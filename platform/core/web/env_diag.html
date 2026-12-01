@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>JJH Browser · 环境诊断 (localhost)</title>
+  <link rel="stylesheet" href="/v24.css">
+  <script src="/v24/env.js" defer></script>
+</head>
+<body class="standalone-page">
+  <header>
+    <div>
+      <div id="env-eyebrow" class="eyebrow">JJH BROWSER · LOCALHOST ENVIRONMENT DIAGNOSTICS</div>
+      <h1 id="env-title">浏览器真实运行环境诊断 (localhost)</h1>
+    </div>
+    <div class="session-right">
+      <div class="session-bar">
+        <a id="env-back" class="ghost" href="/v24/">返回控制台</a>
+        <button id="env-refresh" type="button" class="primary">刷新检测</button>
+        <button id="env-lang-toggle" type="button" class="ghost">简体中文 / English</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="standalone-main">
+    <div id="env-honest-banner" class="feedback-banner ok">
+      环境诊断仅读取当前浏览器窗口的实际运行参数（不做任何伪装或篡改）。如需测试多设备分辨率/站点兼容性，请打开 F12 开发者工具启用「设备/视口模拟」后观察下方实时视口变化。
+    </div>
+    <section id="env-metrics" class="metrics"></section>
+    <section id="env-panels"></section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,106 @@
+
+.apex-chronicle { box-sizing: border-box; width: 100%; min-width: 0; max-width: 1600px; margin-inline: auto; padding: 24px clamp(14px, 2.6vw, 40px) 44px; }
+.chronicle-header { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.chronicle-header h1 { margin: 0; font-size: clamp(23px, 2.6vw, 36px); }
+.chronicle-header button, .chronicle-content button {
+  color: var(--text); background: var(--raised); border: 1px solid var(--rule); border-radius: 4px;
+  padding: 6px 10px; font: inherit; cursor: pointer;
+}
+.chronicle-content button:disabled { cursor: default; }
+.chronicle-header button:hover, .chronicle-content button:hover { background: var(--focus-fill); }
+.chronicle-status { display: block; min-height: 23px; font-size: 12px; color: var(--muted-text); }
+.chronicle-content, .chronicle-chart-side { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
+.chronicle-content section { min-width: 0; padding: 14px 18px; border: 1px solid var(--rule); border-radius: 7px; background: var(--raised); }
+.chronicle-content h2 { font-size: 16px; margin: 0 0 8px; }
+.chronicle-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(82px, 1fr)); gap: 8px 12px; margin: 0; }
+.chronicle-stats div { min-width: 0; padding-left: 9px; border-left: 1px solid var(--rule); }
+.chronicle-stats dt { color: var(--secondary); font-size: 12px; }
+.chronicle-stats dd { font: 700 20px/1.3 var(--numbers); margin: 0; overflow-wrap: anywhere; }
+.chronicle-scrubber { display: grid; gap: 7px; }
+.chronicle-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.chronicle-controls h2 { margin: 0 8px 0 0; }
+.chronicle-controls button { display: inline-flex; align-items: center; gap: 5px; padding-block: 4px; }
+.chronicle-live-date { margin-inline-start: auto; font-weight: 700; }
+.chronicle-live-date time, .chronicle-milestone time { font: 700 14px/1.4 var(--numbers); }
+.chronicle-scrubber input { width: 100%; margin: 0; height: 24px; accent-color: var(--cinnabar); cursor: ew-resize; }
+.chronicle-ticks { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 5px; }
+.chronicle-ticks button { font-size: 12px; padding: 2px 5px; border-color: transparent; }
+.chronicle-content [aria-pressed="true"] { border-color: var(--cinnabar); font-weight: 700; }
+.chronicle-charts { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); gap: 14px; align-items: start; }
+.chronicle-radar { margin: 0; }
+.chronicle-radar svg { display: block; width: min(100%, 420px); height: auto; aspect-ratio: 1; margin-inline: auto; }
+.chronicle-grid-line { fill: none; stroke: var(--rule); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.chronicle-grid-label { fill: var(--muted-text); font: 11px var(--numbers); }
+.chronicle-radar-baseline { fill: none; stroke: var(--secondary); stroke-width: 2; stroke-dasharray: 5 4; }
+.chronicle-radar-current { fill: var(--cinnabar); fill-opacity: .16; stroke: var(--cinnabar); stroke-width: 2.7; stroke-linejoin: round; }
+.chronicle-axis-label { font-weight: 750; font-size: 11px; fill: var(--text); }
+.chronicle-axis-score { font: 700 12px var(--numbers); fill: var(--text); }
+.chronicle-radar [data-status="待复验"] .chronicle-axis-label { fill: var(--cinnabar); }
+.chronicle-axis-gain { font-size: 13px; fill: var(--cinnabar); }
+.chronicle-radar figcaption { display: flex; justify-content: center; gap: 8px 18px; flex-wrap: wrap; font-size: 12px; }
+.chronicle-current-key::before, .chronicle-baseline-key::before { content: ""; display: inline-block; width: 20px; margin: 0 6px 3px 0; border-bottom: 2px solid var(--cinnabar); }
+.chronicle-baseline-key::before { border-bottom: 2px dashed var(--secondary); }
+.chronicle-method { margin-top: 10px; color: var(--secondary); font-size: 12px; }
+.chronicle-content summary { cursor: pointer; }
+.chronicle-growth-card p, .chronicle-heat-card p { margin: 4px 0 0; color: var(--secondary); font-size: 12px; }
+.chronicle-growth-card strong { font: 700 22px var(--numbers); color: var(--text); }
+.chronicle-growth { display: block; width: 100%; max-height: 104px; }
+.chronicle-growth polyline { fill: none; stroke: var(--cinnabar); stroke-width: 2; stroke-linejoin: round; }
+.chronicle-growth circle { fill: var(--cinnabar); }
+.chronicle-date-bounds { display: flex; justify-content: space-between; gap: 8px; font: 12px var(--numbers); }
+.chronicle-heat { display: flex; flex-wrap: wrap; gap: 6px; }
+.chronicle-heat button { display: grid; min-width: 45px; justify-items: center; gap: 3px; padding: 5px; font: 12px var(--numbers); }
+.chronicle-heat i { width: 25px; height: 13px; border-radius: 2px; background: var(--cinnabar); }
+.chronicle-provenance { color: var(--secondary); margin: 0 0 10px; }
+.chronicle-milestone { border: 1px solid var(--rule); border-radius: 5px; padding: 10px 12px; min-width: 0; }
+.chronicle-milestone[data-active="true"] { border-inline-start: 3px solid var(--cinnabar); }
+.chronicle-milestone h4 { margin: 0 0 8px; }
+.chronicle-milestone h4 button { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; padding: 3px 6px; text-align: left; }
+.chronicle-milestone h4 span { font-size: 12px; color: var(--secondary); }
+.chronicle-changes { list-style: none; display: grid; gap: 6px; padding: 0; margin: 0; }
+.chronicle-changes li { display: flex; align-items: baseline; flex-wrap: wrap; gap: 3px 8px; }
+.chronicle-changes span { flex: none; color: var(--cinnabar); border: 1px solid var(--rule); border-radius: 3px; padding: 0 5px; font-size: 12px; font-weight: 750; }
+.chronicle-changes p { flex: 1 1 180px; margin: 0; }
+.chronicle-milestone details { margin-top: 9px; color: var(--secondary); font-size: 12px; }
+.chronicle-evidence { border-top: 1px solid var(--rule); padding-top: 5px; margin-top: 6px; overflow-wrap: anywhere; }
+.chronicle-evidence p { margin: 2px 0; }
+.chronicle-phase-list { display: grid; gap: 6px; margin-top: 12px; }
+.chronicle-phase { border-top: 1px solid var(--rule); padding-top: 6px; }
+.chronicle-phase > summary { padding: 4px; font-weight: 700; }
+.chronicle-phase > summary span { margin-left: 12px; color: var(--secondary); font-size: 12px; font-weight: 400; }
+.chronicle-phase-items { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(290px, 100%), 1fr)); gap: 8px; padding-block: 6px; }
+.chronicle-incidents ul { padding-left: 24px; }
+.chronicle-incidents li { overflow-wrap: anywhere; }
+@media (max-width: 910px) { .chronicle-charts { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 520px) { .chronicle-content section { padding-inline: 9px; } .chronicle-live-date { margin-inline-start: 0; } }
+@media print {
+  @page { size: A4; margin: 13mm; }
+  .apex-chronicle { padding: 0; max-width: none; }
+  .chronicle-content { display: block; }
+  .chronicle-content section { margin-bottom: 8pt; }
+  .chronicle-header > button, .chronicle-status, .chronicle-scrubber, .chronicle-method, .chronicle-milestone details { display: none !important; }
+  .chronicle-charts { display: block; }
+  .chronicle-radar svg { width: 420px; }
+  .chronicle-content .chronicle-hero, .chronicle-milestone { break-inside: avoid; }
+  .chronicle-phase > summary span { color: #333; }
+  .chronicle-phase-items { display: grid !important; }
+}
+
+.chronicle-compare { display: grid; justify-items: start; gap: 6px; margin-top: 8px; }
+.chronicle-compare .canvas-diff-view { box-sizing: border-box; width: 100%; height: 180px; overflow: auto; border: 1px solid var(--rule); padding: 6px 9px; font: 12px/1.55 var(--numbers); }
+.chronicle-compare .diff-line { padding: 2px 4px; overflow-wrap: anywhere; }
+.chronicle-compare .diff-line:nth-child(even) { background: var(--focus-fill); }
+.chronicle-disclosure > summary {
+  display: flex;
+  align-items: baseline;
+  gap: 7px;
+  list-style: none;
+  padding: 5px 7px;
+  border: 1px solid var(--rule);
+  border-radius: 2px;
+  background: var(--panel);
+  cursor: pointer;
+}
+.chronicle-disclosure > summary::-webkit-details-marker { display: none; }
+.chronicle-disclosure > summary::before { content: "＋"; color: var(--cinnabar); font-family: var(--numbers); }
+.chronicle-disclosure[open] > summary::before { content: "−"; }
