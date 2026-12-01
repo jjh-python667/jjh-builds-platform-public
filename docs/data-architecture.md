@@ -16,7 +16,7 @@
 erDiagram
     WORKFLOW_JOBS ||--o{ WORKFLOW_TRANSITIONS : "任务与变更"
     WORKFLOW_JOBS ||--o{ WORKFLOW_CHECKPOINTS : "任务与检查点"
-    ROUTE_PROVIDERS ||--o{ ROUTE_ATTEMPTS : "通道与回执"
+    ROUTE_PROVIDERS |o..o{ ROUTE_ATTEMPTS : "通道与回执"
     ROUTE_PROVIDERS ||--o| ROUTE_COOLDOWNS : "通道与冷却"
     WORKFLOW_JOBS {
         string job_id PK
@@ -46,6 +46,30 @@ erDiagram
 ```
 
 图中是数据库中的核心关系。雷达按证据类型和追踪字段读取多处记录，再生成时间快照。它与各张表之间没有一条统一的硬外键。
+
+## 用一条合成任务看数据怎么关联
+
+假设任务需要审批，创建时 `workflow_jobs` 记录版本 0 和待审批状态，`workflow_transitions` 同时写入一条创建事件。后续切换时既更新任务当前状态，也保留各步事件。
+
+```text
+v0 创建          awaiting_approval    等独立审批
+v1 批准          queued               可以领取
+v2 开始          running              已有执行者
+v3 风险暂停      risk_paused           可附检查点
+v4 恢复          queued               重新等待领取
+v5 继续执行      running              依据已有进度执行
+v6 成功          succeeded            结果与终态留档
+```
+
+同一次变更发了两遍，可以用 `job_id` 和 `idempotency_key` 找到已写的事件。同一键对应别的动作、执行者或版本会返回冲突。另一请求如果带着过期的任务版本，也无法覆盖新状态。检查点通过任务号和检查点号定位，状态变更可记录本次写入的检查点号。
+
+排查模型调用时，从 `route_attempts` 查追踪号、状态和尝试明细。例如客户端断开可以留下 HTTP 499 及已收到的供应商用量。路由健康与用量统计各自消费所需字段。雷达再按证据类型汇总回执，形成带量表版本、维度和采样进度的快照。读历史快照时，界面直接拿到这一期的结果，避免每次打开页面都按最新规则重算历史。
+
+## 三种存储的取舍
+
+- **SQLite 保存要一起提交的数据。** 状态、事件、版本和检查点需要事务和约束，便于追查一次写入是否完整。
+- **JSON 保存独立的状态文档。** 通知账本与 Studio 工作区能整份读取，临时文件写完后再替换目标文件。接口用任务标识、审核标识等字段关联这些文档。
+- **静态目录保留每个版本的资源。** 发布 ID 对应一组文件和清单。对外提供的资源路径也带发布 ID，切换当前指针后仍能明确区分两个版本的文件。
 
 ## 写入和恢复
 
