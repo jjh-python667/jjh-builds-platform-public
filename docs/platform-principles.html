@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>工作原理与自研设计 · JJH Builds</title>
+  <script src="./document-theme.js"></script>
+  <link rel="stylesheet" href="./workflow.css">
+  <link rel="stylesheet" href="./documents.css">
+</head>
+<body>
+  <a class="skip" href="#main">跳到正文</a>
+  <header class="topbar">
+    <div class="shell topbar-inner">
+      <a class="brand" href="./" aria-label="JJH Builds 工作可视网">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span>JJH Builds</span>
+      </a>
+      <nav aria-label="文档导航"><a data-doc href="./data-architecture.html">数据架构</a><a href="./">工作回放</a></nav>
+    </div>
+  </header>
+  <main id="main" class="reader">
+    <a href="https://jjh-python667.github.io/projects/jjh-builds-platform.html">返回平台介绍</a>
+    <h1>工作原理与自研设计</h1>
+    <h2>一次任务怎样经过平台</h2>
+<ol>
+<li>我在 Studio 提交请求或查看运行状态。控制面负责本机认证、项目范围校验和任务登记。</li>
+<li>工作流按状态机推进。需要额外授权的操作先进入待审批，由独立身份复核。执行节点接收明确范围的任务和引用。</li>
+<li>模型路由根据通道可用性、延迟、成功率、排队和冷却状态排序。每次尝试单独留痕，可以从回执解释发生过哪些切换。</li>
+<li>Worker 或隔离执行节点返回结果与回执。任务是否执行成功、是否收到回执、审批是否已经决议，各自有对应状态。</li>
+<li>稳定存下来的证据进入雷达和编年。工作台读取历史快照，展示维度变化、缺少的证据和结果来源。</li>
+</ol>
+<figure><a href="./platform-principles.svg"><img src="./platform-principles.svg" alt="从 Studio 发起请求到证据回到工作台的流程图"></a><figcaption>点图查看原尺寸</figcaption></figure>
+<h2>我自己设计的部分</h2>
+<ul>
+<li><strong>按证据升维的雷达。</strong> 我保留已有七轴的量表和历史分数，把桥接可靠性、工作流闭环、跨渠道计量质量做成三个可独立激活的维度。每个新维度有各自的样本、覆盖率和新鲜度条件。首次激活保留时间记录，证据过期后可进入待复验，历史上缺少该维度的快照仍保持缺失。</li>
+<li><strong>任务、回执与审批的独立状态。</strong> 我把任务申请和执行结果整理成明确的状态机，用检查点、版本号和幂等键记录进度。通知有单独的送达与响应账本，发给复核人的消息即使收到回执，也需要独立的审批决定。</li>
+<li><strong>按源码指纹绑定发布。</strong> 我把前端资源哈希与后端构建身份一起写入发布清单，暂存和生效分成两个动作。排水前校验候选包，替换进程连续健康后复核它报告的身份，再检查当前发布指针是否仍是预期的旧值，最后切换。</li>
+<li><strong>计量与路由健康各用各的数据。</strong> 用量回执与 HTTP 结果分别记录。客户端主动断开可以保留已有的供应商用量，模型槽位冷却则依据真正的上游失败等路由信号。</li>
+</ul>
+<p>这些是本项目的设计和实现。项目使用的 SQLite、Git、SHA-256、React、Vite 等是现有技术。路由中的统计思路和图形布局也有成熟的方法可参考。</p>
+<h2>两个具体场景</h2>
+<h3>一个任务暂停后如何续跑</h3>
+<p>假设我提交一条需要独立复核的巡检任务。控制面记录为待审批，给它分配任务号和追踪号。复核人通过后，任务进入队列，由执行节点领取。如果执行过程中触发风险暂停，调用方可以把下次继续所需的信息写进检查点。恢复动作先回到队列，执行方可以读取上次保存的检查点。客户端用同一个幂等键重发启动动作时，平台返回任务当前状态，避免重复登记同一次变更。服务重启时仍标为运行中的任务有独立的中断状态，便于之后查明最后一次成功写入的位置。</p>
+<h3>一次更新怎样确认跑对了版本</h3>
+<p>前端构建产物先进入暂存目录，清单记录每个文件的哈希以及所绑定的后端。即使 Git 提交相同，参与计算的源码文件如果有未提交改动，或者 LF 变成 CRLF，源码字节对应的指纹也会变化。切换时先看候选包能否匹配，再确认新 PID 的连续健康观测与它实际报告的指纹。最后比较发布指针的预期值。如果期间有人先切换了版本，后到的切换请求会被拒绝。</p>
+<h2>雷达为什么需要证据门槛</h2>
+<p>以新维度的一个合成例子为例。收集到几次桥接成功后，工作台可以先展示样本进度。评分器还要检查是否有不同类型的回执、覆盖是否足够、证据是否新鲜。达到这一维的条件后才首次加入多边形。以后证据过期时，该维度保留在原来的位置并标为待复验，这样逐期比较时还能看出它什么时候出现、为什么下降。可以先用公开的 <a href="https://github.com/jjh-python667/platform-module-examples">七维到十维示例</a> 看维度变化。</p>
+<h2>源码对照</h2>
+<ul>
+<li>动态升维和快照投影见 <a href="https://github.com/jjh-python667/jjh-builds-platform-public/blob/main/platform/core/radar_evolution.py">radar_evolution.py</a> 与 <a href="https://github.com/jjh-python667/jjh-builds-platform-public/blob/main/platform/studio-web/src/telemetry/radar-frame.ts">radar-frame.ts</a>。</li>
+<li>状态机和回执见 <a href="https://github.com/jjh-python667/jjh-builds-platform-public/blob/main/platform/core/workflow_ledger.py">workflow_ledger.py</a> 与 <a href="https://github.com/jjh-python667/jjh-builds-platform-public/blob/main/platform/core/notification_receipts.py">notification_receipts.py</a>。</li>
+<li>路由、计量与发布见 <a href="https://github.com/jjh-python667/jjh-builds-platform-public/blob/main/platform/core/route_ledger.py">route_ledger.py</a>、<a href="https://github.com/jjh-python667/jjh-builds-platform-public/blob/main/platform/core/route_health.py">route_health.py</a> 与 <a href="https://github.com/jjh-python667/jjh-builds-platform-public/blob/main/platform/core/studio_release.py">studio_release.py</a>。</li>
+</ul>
+
+  </main>
+  <footer><div class="shell"><a href="https://jjh-python667.github.io/projects/jjh-builds-platform.html">JJH Builds 平台</a><a data-doc href="./data-architecture.html">数据架构</a></div></footer>
+</body>
+</html>
