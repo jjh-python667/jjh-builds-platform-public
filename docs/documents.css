@@ -1,0 +1,27 @@
+﻿:root { --link: var(--mint-dark); }
+:root[data-site="portfolio"] {
+  --paper: #f3efe8; --white: #fffdf8; --ink: #202531; --muted: #625e67;
+  --border: #ded7cd; --link: #b83d28;
+}
+:root[data-site="portfolio"][data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #10131b; --white: #1b202b; --ink: #f4ede2; --muted: #b8b4c0;
+  --border: #343b49; --link: #ffad89;
+}
+[data-site="portfolio"] .brand-mark { background: #3c5fce; }
+[data-site="portfolio"] .brand-mark i { background: #fff; }
+.reader { width: min(48rem, calc(100% - 2.5rem)); margin: clamp(2rem, 6vw, 5rem) auto; overflow-wrap: anywhere; }
+.reader h1 { margin: 1.2rem 0 2rem; }
+.reader h2 { margin: 2.6rem 0 .8rem; padding-top: 1.4rem; border-top: 1px solid var(--border); }
+.reader h3 { margin: 1.4rem 0 .5rem; }
+.reader p, .reader li { margin-block: .7rem; line-height: 1.85; }
+.reader ul, .reader ol { padding-inline-start: 1.6rem; }
+.reader a, footer a { color: var(--link); }
+.reader code, .reader pre { background: var(--white); border-radius: .3rem; }
+.reader code { padding: .08rem .22rem; }
+.reader pre { padding: 1rem; overflow-x: auto; border: 1px solid var(--border); }
+.reader figure { margin: 1.5rem 0; padding: 1rem; border-radius: 1rem; background: var(--white); border: 1px solid var(--border); }
+.reader figure img { display: block; width: 100%; height: auto; }
+[data-theme="dark"] .reader figure img { filter: invert(1) hue-rotate(180deg); }
+.reader figcaption { color: var(--muted); margin-top: .6rem; font-size: .875rem; }
+footer { background: var(--paper); color: var(--muted); }

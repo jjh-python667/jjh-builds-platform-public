@@ -18,7 +18,7 @@
         <span>JJH Builds</span>
       </a>
       <nav aria-label="项目链接">
-        <a href="https://github.com/jjh-python667/jjh-builds-platform-public/blob/main/docs/platform-principles.md">工作原理</a>
+        <a href="./platform-principles.html">工作原理</a>
         <a href="https://github.com/jjh-python667/jjh-builds-platform-public">源码 ↗</a>
       </nav>
     </div>
@@ -104,11 +104,11 @@
           </div>
         </aside>
       </div>
-      <noscript><p>启用 JavaScript 即可回放流程。也可以阅读<a href="https://github.com/jjh-python667/jjh-builds-platform-public/blob/main/docs/data-architecture.md">数据架构</a>。</p></noscript>
+      <noscript><p>启用 JavaScript 即可回放流程。也可以阅读<a href="./data-architecture.html">数据架构</a>。</p></noscript>
     </section>
 
     <section class="notes" aria-labelledby="notes-title">
-      <div class="notes-header"><h2 id="notes-title">排障笔记</h2><a href="https://github.com/jjh-python667/jjh-builds-platform-public/blob/main/docs/data-architecture.md">数据架构 ↗</a></div>
+      <div class="notes-header"><h2 id="notes-title">排障笔记</h2><a href="./data-architecture.html">数据架构 ↗</a></div>
       <div class="notes-grid">
         <article><h3>任务卡住，先查最后一条事件</h3><p>用 <code>trace_id</code> 找到最后一条落盘事件。排队就查任务有没有被领走，待审批就查审批票，执行中就查最近一个检查点。</p></article>
         <article><h3>遇到 429，把两次尝试放一起看</h3><p>原通道、接手通道和各自的状态都能在同一次请求下查到。对账时看供应商实际回传的用量字段。</p></article>
@@ -116,6 +116,6 @@
       </div>
     </section>
   </main>
-  <footer><div class="shell">JJH Builds <a href="https://github.com/jjh-python667/jjh-builds-platform-public/blob/main/docs/platform-principles.md">对照平台工作原理 ↗</a></div></footer>
+  <footer><div class="shell">JJH Builds <a href="./platform-principles.html">对照平台工作原理 ↗</a></div></footer>
 </body>
 </html>
