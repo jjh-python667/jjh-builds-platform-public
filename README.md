@@ -6,6 +6,7 @@
 
 ## 从哪里读起
 
+- [AI 工作可视网](https://jjh-python667.github.io/jjh-builds-platform-public/) 动态回放一次请求的交付、审批、限流换路和雷达升维。
 - [工作原理与自研设计](docs/platform-principles.md)讲请求如何从工作台进入控制面，如何执行并回收证据，以及雷达和发布机制的设计。
 - [数据架构](docs/data-architecture.md)讲任务、状态变更、检查点、路由回执、历史快照和发布清单之间的关系。
 - [可独立运行的模块](modules/README.md)附带动态雷达、指纹、路由健康、发布预检及审批身份的拆分方式。
