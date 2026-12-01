@@ -4,10 +4,10 @@ const edgePairs = [
 ];
 
 const nodeInfo = {
-  input: ["请求入口", "先给请求一个追踪号。后面看到异常，就沿着这个号找事件和回执。", { source: "Studio", key: "trace_id" }],
+  input: ["请求入口", "点开一次请求，先记下 trace_id。模型调用和回执都能用它查。", { source: "Studio", key: "trace_id" }],
   control: ["控制面", "在这里校验身份、项目范围和任务版本，再决定能不能排队。", { store: "workflow_jobs", key: "job_id" }],
   approval: ["独立复核", "审批结果要能追到一位独立复核人。查一下申请者、复核者和决定时间。", { key: "approval_id", check: "independent reviewer" }],
-  route: ["模型路由", "选路先看通道可用性，再看延迟、失败、排队和冷却。每次尝试都留给下一次排查。", { store: "route_attempts", key: "trace_id" }],
+  route: ["模型路由", "选路先看通道可用性，再看延迟、失败、排队和冷却。每次尝试都会留下通道和结果。", { store: "route_attempts", key: "trace_id" }],
   worker: ["执行节点", "看任务当前版本、已领状态和执行范围。暂停过的任务，要先定位恢复所需的检查点。", { store: "workflow_checkpoints", key: "checkpoint_id" }],
   receipt: ["回执账本", "核对任务标识、结果和用量来源。收到消息之后，工作流仍按自己的状态和审批记录推进。", { store: "route_attempts", fields: "outcome, usage" }],
   radar: ["雷达与编年", "快照留住当时的评分。新证据到达后再评估，熟悉的七轴可以和新维度一起看。", { store: "evolution_snapshots", key: "scoring_version" }],
@@ -19,12 +19,12 @@ function entry(node, title, status, note, fields, { from = null, tone = "ok", ax
 
 const scenarios = {
   normal: [
-    entry("input", "登记了一条请求", "已登记", "先给它一个追踪号。后面出了问题，就沿这条线去找。", { event: "create", trace_id: "demo-normal-01" }),
+    entry("input", "登记了一条请求", "已登记", "入口生成追踪号 trace_id。排障时用它串起请求、模型调用和回执。", { event: "create", trace_id: "demo-normal-01" }),
     entry("control", "权限通过，任务进队", "已排队", "权限和请求范围对上之后，状态才进 queued。看队列时记得带上任务版本。", { status: "queued", version: 0 }, { from: "input" }),
     entry("route", "选出可用通道", "已选路", "先筛掉不可用的候选，再结合历史延迟和失败率比较。这里的样本走通道 A。", { slot: "channel-a", attempt: 1 }, { from: "control" }),
     entry("worker", "执行节点领到任务", "执行中", "领取之后记下 running 及其版本。要是执行没走完，账本还能告诉你停在哪一步。", { status: "running", version: 1 }, { from: "route" }),
     entry("receipt", "结果与用量入账", "已写入", "任务结果和模型回执各有字段。对账时看提供者实际返回的用量。", { http_status: 200, usage_source: "official" }, { from: "worker" }),
-    entry("radar", "新增证据进入快照", "已归档", "最后读一下快照记录，查这次证据能支持哪项判断。样本少的维度先保留进度。", { event: "snapshot", scoring_version: "10d-v1" }, { from: "receipt" }),
+    entry("radar", "新增证据进入快照", "已归档", "打开这期快照，能查到哪些维度进了评分，哪些还在积累样本。", { event: "snapshot", scoring_version: "10d-v1" }, { from: "receipt" }),
   ],
   approval: [
     entry("input", "提交需要复核的任务", "已登记", "一条请求到了。先记下是谁发起的、动作范围是什么。", { event: "create", trace_id: "demo-review-01" }),
@@ -32,11 +32,11 @@ const scenarios = {
     entry("approval", "申请人的复核请求被拒绝", "等待复核", "这时先查身份，别急着重发整条任务。系统需要另一位合格的复核人。", { http_status: 403, code: "EVOLUTION_SELF_APPROVAL" }, { from: "control", tone: "watch" }),
     entry("approval", "独立复核完成", "已批准", "审批人、决定和版本一起记下来。通过后，任务才有资格进队。", { event: "approve", status: "queued", version: 1 }),
     entry("route", "获准后开始选路", "可执行", "审批结果归审批账，后续调用失败还会单独留下执行记录。", { slot: "channel-a", attempt: 1 }, { from: "approval" }),
-    entry("worker", "执行节点领取", "执行中", "这次是带着已记录的授权开的工。回头看到异常，可以按同一条追踪线还原。", { status: "running", version: 2 }, { from: "route" }),
+    entry("worker", "执行节点领取", "执行中", "任务已被领取。执行出错时，用追踪号回查这次领取和对应的审批记录。", { status: "running", version: 2 }, { from: "route" }),
     entry("receipt", "落盘后可以复核", "已写入", "拿任务号查结果，拿审批号查授权。两份记录都有出处。", { event: "result", status: "succeeded" }, { from: "worker" }),
   ],
   fallback: [
-    entry("input", "收到一次模型请求", "已登记", "同一次请求里的多次尝试，用同一条追踪线收拢。", { event: "create", trace_id: "demo-route-01" }),
+    entry("input", "收到一次模型请求", "已登记", "通道可以换，追踪号沿用。这样查一次请求，就能看到它的每次尝试。", { event: "create", trace_id: "demo-route-01" }),
     entry("control", "登记请求范围", "已排队", "先确认请求可以执行，之后再看哪个通道有空。", { status: "queued", version: 0 }, { from: "input" }),
     entry("route", "通道 A 返回 429", "受限流", "记录原通道、错误码和可能的冷却时间。下一跳的选择还要受可用候选和策略约束。", { slot: "channel-a", http_status: 429, attempt: 1 }, { from: "control", tone: "watch" }),
     entry("route", "本次请求切到通道 B", "已换路", "查回执时，把失败尝试和接手尝试放在一起看。这样才能判断是偶发限流，还是有一条路长期不稳。", { slot: "channel-b", attempt: 2 }),

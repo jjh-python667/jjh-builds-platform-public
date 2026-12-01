@@ -27,7 +27,7 @@
     <section class="intro" aria-labelledby="title">
       <div>
         <h1 id="title">AI 工作可视网</h1>
-        <p>沿着一次请求走一遍，看看它在哪儿排队、为什么换路、结果有哪张回执。</p>
+        <p>选一个场景，跟着请求看它在哪一步排队、为什么换路、结果记在哪条回执里。</p>
       </div>
       <span class="demo-tag"><i aria-hidden="true"></i> 合成事件回放</span>
     </section>
@@ -90,7 +90,7 @@
           <div class="event-detail" id="event-detail">
             <div class="detail-top"><span id="detail-label">当前步骤</span><span class="event-status" id="event-status">已登记</span></div>
             <h2 id="event-title" aria-live="polite">登记了一条请求</h2>
-            <p id="event-description">先给它一个追踪号。后面出了问题，就沿这条线去找。</p>
+            <p id="event-description">入口生成追踪号 <code>trace_id</code>。排障时用它串起请求、模型调用和回执。</p>
             <pre id="receipt" aria-label="本步合成记录"></pre>
             <div id="axis-progress" class="axis-progress" hidden>
               <div class="axis-label"><strong>已启用维度</strong><output id="axis-count"></output></div>
@@ -107,11 +107,11 @@
     </section>
 
     <section class="notes" aria-labelledby="notes-title">
-      <div class="notes-header"><h2 id="notes-title">老 AI 人的现场笔记</h2><a href="https://github.com/jjh-python667/jjh-builds-platform-public/blob/main/docs/data-architecture.md">数据架构 ↗</a></div>
+      <div class="notes-header"><h2 id="notes-title">排障笔记</h2><a href="https://github.com/jjh-python667/jjh-builds-platform-public/blob/main/docs/data-architecture.md">数据架构 ↗</a></div>
       <div class="notes-grid">
-        <article><h3>先拿追踪号</h3><p>任务停住了，先查最后一条落盘事件。排队、待审批、执行中，各有各的查法。</p></article>
-        <article><h3>换路要留账</h3><p>遇到 429，记下原通道和后续尝试。用量按收到的供应商字段记，排查时才能把重试和成本拆开看。</p></article>
-        <article><h3>发布认指纹</h3><p>候选包校验过，接着看新进程的健康和自报指纹。指针切换前再看一眼当前版本。</p></article>
+        <article><h3>任务卡住，先查最后一条事件</h3><p>用 <code>trace_id</code> 找到最后一条落盘事件。排队就查任务有没有被领走，待审批就查审批票，执行中就查最近一个检查点。</p></article>
+        <article><h3>遇到 429，把两次尝试放一起看</h3><p>原通道、接手通道和各自的状态都能在同一次请求下查到。对账时看供应商实际回传的用量字段。</p></article>
+        <article><h3>发布前，核对新进程的指纹</h3><p>候选包过了预检，再看新进程能不能持续通过健康检查，上报的指纹能不能对上。切换前确认发布指针仍指向预期的旧版本。</p></article>
       </div>
     </section>
   </main>
