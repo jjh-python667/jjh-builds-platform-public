@@ -301,4 +301,12 @@ function setReceiptLayout() {
 }
 desktopLayout.addEventListener("change", setReceiptLayout);
 setReceiptLayout();
-loadScenario("normal");
+const urlParams = new URLSearchParams(location.search);
+const requestedScenario = urlParams.get("scenario");
+const initialScenario = requestedScenario && Object.prototype.hasOwnProperty.call(scenarios, requestedScenario) ? requestedScenario : "normal";
+loadScenario(initialScenario);
+const requestedStep = urlParams.get("step");
+if (requestedStep !== null && requestedStep !== "") {
+  const stepNum = Number(requestedStep);
+  if (Number.isInteger(stepNum) && stepNum >= 1) seek(stepNum - 1);
+}
