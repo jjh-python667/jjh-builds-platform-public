@@ -1,0 +1,61 @@
+name: Verify Platform Modules & Worker
+
+on:
+  push:
+    branches: [main]
+    paths-ignore: ['**/*.md']
+  pull_request:
+    paths-ignore: ['**/*.md']
+
+concurrency:
+  group: verify-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Build and test all standalone modules
+        run: |
+          python -B -c "
+          import hashlib, pathlib, subprocess, sys, tempfile, zipfile
+          root = pathlib.Path('.').resolve()
+          with tempfile.TemporaryDirectory() as td:
+              dist = pathlib.Path(td) / 'module-dist'
+              subprocess.run([sys.executable, '-B', str(root / 'modules/build.py'), str(dist)], check=True)
+              sums = [line.split() for line in (dist / 'SHA256SUMS').read_text(encoding='ascii').splitlines() if line.strip()]
+              assert len(sums) == 6, f'Expected 6 module checksums, got {len(sums)}'
+              for digest, name in sums:
+                  assert hashlib.sha256((dist / name).read_bytes()).hexdigest() == digest, f'Checksum mismatch: {name}'
+              for zpath in sorted(dist.glob('*.zip')):
+                  mod_dir = pathlib.Path(td) / zpath.stem
+                  with zipfile.ZipFile(zpath) as zf:
+                      zf.extractall(mod_dir)
+                  if (mod_dir / 'package.json').exists():
+                      subprocess.run(['node', '--test', 'radar-frame.test.mjs'], cwd=mod_dir, check=True)
+                  else:
+                      subprocess.run([sys.executable, '-B', '-m', 'unittest', 'discover', '-s', '.', '-p', 'test_*.py', '-v'], cwd=mod_dir, check=True)
+          "
+      - name: Run worker verification suites
+        working-directory: worker
+        run: |
+          python -B checks/verify.py
+          python -B checks/verify_assets.py
+          python -B checks/verify_cli_boundaries.py
+          python -B checks/verify_recovery.py
+          python -B checks/verify_sqlite.py
+      - name: Syntax-check docs scripts
+        run: |
+          node --check docs/workflow.mjs
+          node --check docs/document-theme.js

@@ -61,7 +61,8 @@ def additional_modules(root, modules):
         "BACKEND_COMMIT_RE", "_git_short_head", "_BACKEND_SOURCE_ROOTS",
         "_EXCLUDED_DIR_NAMES", "_collect_backend_source_files", "backend_build_id",
     })
-    fingerprint_header = ("from hashlib import sha256\nimport os\nfrom pathlib import Path\n"
+    fingerprint_header = ("from __future__ import annotations\n\n"
+                          "from hashlib import sha256\nimport os\nfrom pathlib import Path\n"
                           "import re\nimport subprocess\n\n")
     fingerprint_cli = """
 if __name__ == "__main__":
@@ -155,7 +156,8 @@ def main():
                 bundle.writestr(entry, text.encode("utf-8"))
         checksums.append(f"{sha256(archive.read_bytes()).hexdigest()}  {archive.name}")
 
-    (output / "SHA256SUMS").write_text("\n".join(checksums) + "\n", encoding="ascii", newline="\n")
+    with (output / "SHA256SUMS").open("w", encoding="ascii", newline="\n") as fh:
+        fh.write("\n".join(checksums) + "\n")
 
 
 if __name__ == "__main__":

@@ -67,3 +67,9 @@ quota_state.json
 node_modules/
 dist/
 /module-dist/
+*.egg-info/
+coverage/
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
